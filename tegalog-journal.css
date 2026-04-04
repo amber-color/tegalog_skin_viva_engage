@@ -1,94 +1,55 @@
 @charset "utf-8";
 
-/* …………………………………………………………………………………………………………… */
-/* てがろぐ -Fumy Otegaru Memo Logger- ジャーナル(日誌)スタイルシート for Ver 4.8.0＋ */
-/* …………………………………………………………………………………………………………… */
-/* ※装飾面のカスタマイズ方法については、配布サイト内にある「カスタマイズ方法」ページ https://www.nishishi.com/cgi/tegalog/custom/ の『装飾のカスタマイズ方法』区画にある解説や記述例もご参照下さい。 */
+/* ================================================================ */
+/* てがろぐ Viva Engage スタイル                                      */
+/* Microsoft Viva Engage (旧Yammer) 風デザイン                       */
+/* ================================================================ */
 
-/* Table of Contents：
-   -------------------
-	■全体共通装飾
-		▼リンクの装飾
-		▼URLが書かれた場合の装飾
-		▼カード型リンクの装飾
-		▼汎用装飾(てがろぐ専用記法で書かれた場合のみ)
-		▼自由装飾用の装飾の例
-		▼埋め込み画像
-		▼埋め込み動画
-		▼埋め込みTweet
-		▼汎用装飾(てがろぐ専用記法で書かれた場合のみ)：画像
-		▼検索語のハイライト
-	■ページ最上部(ヘッダ)領域
-		▼ヘッダ概要文
-		▼コントロールリンク群
-	■入力フォームの表示領域
-		▼本文入力欄
-		▼投稿コントロール部分(ボタンや字数カウンタなど)
-		▼投稿ボタン
-		▼文字装飾ボタン群
-		▼カテゴリ選択チェックボックス群
-	■メイン(ログ掲載)領域
-		▼ページタイトル区画
-		▼更新日時
-		▼上部概要＋表示対象の限定時などの「限定条件」表示枠
-		▼フリースペース区画
-		▼日付プルダウンメニュー
-		▼検索窓
-		▼日付境界バー
-	■投稿ボックス(一発言)ごとの表示
-		▼投稿の補足表示
-		▼投稿本文
-			▼本文内に含まれるハッシュタグリンク
-			▼続きを読むリンク（ボタン）
-			▼折り畳み空間
-			▼カテゴリ名
-	■鍵付き(パスワード保護)投稿に表示される鍵入力フォームの装飾
-		▼鍵違いエラーの表示
-		▼入力フォーム枠
-			▼入力欄前のガイド文
-			▼鍵入力欄
-			▼送信ボタン
-	■一発言だけが表示される際に追加表示されるユーティリティリンク群の装飾
-	■ページナビゲーション領域
-		▼ページ前後移動リンク群ボックス全体
-		▼ページ番号リンク群ボックス全体
-		▼限定解除リンク(＝HOMEに戻るリンク)
-	■サブ領域
-		▼段組の構成
-		▼日付一覧リスト・日付検索区画
-		▼ハッシュタグリスト区画
-		▼カテゴリツリー区画
-			▼カテゴリツリー内の各要素（アイコン・カテゴリ名・該当件数・概要等）
-		▼新着投稿リスト区画
-		▼カレンダー区画
-		▼カレンダーヒートマップの装飾							new!
-		▼画像一覧リスト区画
-		▼その他の区画
-	■フッタ領域
-*/
+/* カラー変数 */
+:root {
+	--ve-purple:        #6264A7;   /* Viva Engage プライマリパープル */
+	--ve-purple-dark:   #464775;   /* ダーク紫 */
+	--ve-purple-light:  #E8E8F0;   /* 薄紫(背景アクセント) */
+	--ve-purple-hover:  #5558A0;   /* ホバー時 */
+	--ve-bg:            #FAF9F8;   /* 全体背景 */
+	--ve-card:          #FFFFFF;   /* カード背景 */
+	--ve-border:        #E1DFDD;   /* ボーダー */
+	--ve-text:          #252423;   /* メインテキスト */
+	--ve-text-sub:      #605E5C;   /* サブテキスト */
+	--ve-text-mute:     #A19F9D;   /* ミュートテキスト */
+	--ve-header-bg:     #FFFFFF;   /* ヘッダ背景 */
+	--ve-header-border: #E1DFDD;   /* ヘッダ下ボーダー */
+	--ve-shadow:        0 1px 4px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.06);
+	--ve-shadow-hover:  0 4px 12px rgba(0,0,0,0.12), 0 0 1px rgba(0,0,0,0.08);
+	--ve-radius:        8px;
+	--ve-radius-lg:     12px;
+}
 
 /* ============== */
 /* ■全体共通装飾 */
 /* ============== */
 body {
-	font-family: "メイリオ",Meiryo,"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+	font-family: "Segoe UI", "Yu Gothic UI", "Meiryo UI", Meiryo, "Hiragino Sans", sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
 	margin: 0;
 	padding: 0;
-	background-color: #e5f6e5;	/* 全体の背景色 */
+	background-color: var(--ve-bg);
+	color: var(--ve-text);
 }
 
 	/* -------------- */
 	/* ▼リンクの装飾 */
 	/* -------------- */
-	a:link { color: blue; }		/* 未訪問リンク */
-	a:visited { color: #309; }	/* 既訪問リンク */
-	a:hover { color: #0a0; }	/* マウスが載ったとき */
+	a:link    { color: var(--ve-purple); }
+	a:visited { color: var(--ve-purple-dark); }
+	a:hover   { color: var(--ve-purple-hover); text-decoration: underline; }
 
 	/* ------------------------- */
 	/* ▼URLが書かれた場合の装飾 */
 	/* ------------------------- */
 	.url {
-		word-break:break-all;	/* 自動リンクのはみ出しを防ぐ */
+		word-break: break-all;
 	}
 
 	/* ---------------------- */
@@ -97,266 +58,218 @@ body {
 	.cardlink {
 		display: inline-block;
 		width: 100%;
-		max-width: 500px;			/* 最大幅 (※横幅を制限したくない場合はこれを削除して下さい) */
-		padding: 0 0.25em 0.5em 0;	/* 内側の余白量 */
-		font-size: 0.9rem;			/* 文字サイズ */
-		text-decoration: none;		/* リンク文字の下線を消す */
-		vertical-align: middle;		/* 行内の上下方向では中央配置 */
+		max-width: 500px;
+		padding: 0 0.25em 0.5em 0;
+		font-size: 0.9rem;
+		text-decoration: none;
+		vertical-align: middle;
 	}
 
-		/* ------------------------------------- */
-		/* リンクカードの装飾(サイズS/L共通部分) */		/* ※後述の「サイズS用の追記」や「サイズL用の追記」と合わせて、1つのカードデザインになります。 */
-		/* ------------------------------------- */
-		/* カード外枠 */
 		.cardlinkbox {
-			border: 1px solid #ccc;		/* 枠線 */
-			border-radius: 7px;			/* 角丸 */
-			background-color: white;	/* 背景色 */
-			display: flex;				/* 内部レイアウトのFlexbox化 */
+			border: 1px solid var(--ve-border);
+			border-radius: var(--ve-radius);
+			background-color: var(--ve-card);
+			display: flex;
+			box-shadow: var(--ve-shadow);
+			transition: box-shadow 0.15s ease;
 		}
-		/* (マウスが載ったとき) */
 		.cardlinkbox:hover {
-			background-color: #f5fff5;	/* 背景色 */
-			border-color: #8c8;			/* 枠線色 */
+			box-shadow: var(--ve-shadow-hover);
+			border-color: var(--ve-purple-light);
 		}
-			/* ▽リンクカード内の画像枠 (※読み込まれたog:imageは、この枠に《背景画像として》描画されます) */
 			.cardlinkimage {
-				background-image: linear-gradient(-30deg, #8a8, #e0f0e0);		/* プレースホルダ的な背景グラデーション(※og:imageの画像指定が読み込まれたら、この値は上書きされます) */
-				background-size: cover;					/* 背景画像で枠を埋める */
-				background-position: center center;		/* 背景画像を中央に寄せる */
-				background-repeat: no-repeat;			/* 背景画像を繰り返さない */
+				background-image: linear-gradient(135deg, var(--ve-purple-light), #D2D2E8);
+				background-size: cover;
+				background-position: center center;
+				background-repeat: no-repeat;
 			}
-			/* ▽リンクカード内のテキスト枠 */
 			.cardlinktextbox {
-				display: flex;				/* Flexbox化 */
-				flex-direction: column;		/* 子要素を縦方向に並べる */
-				padding: 0.5em 1em;			/* 内側の余白量 */
+				display: flex;
+				flex-direction: column;
+				padding: 0.6em 1em;
 			}
-				/* ▽リンクカードのテキスト枠内の3要素共通 */
 				.cardlinktitle,
 				.cardlinkdescription,
 				.cardlinkurl {
-					/* ↓表示行数を制限するための準備 (※システム側では文字数は制限せずに「記述されている全文字」をHTMLに出力しますので、表示分量を制限したい場合はCSSで制御する必要があります。) */
-					display: -webkit-box;			/* -webkit-line-clampを使うために必要な記述1 ※A */
-					-webkit-box-orient: vertical;	/* -webkit-line-clampを使うために必要な記述2 ※A */
-					overflow: hidden;				/* 表示量を制限する場合に必須の記述 */
-					/* ↓制限の仕様 */
-					line-clamp: 1;				/* 1行だけ見せる (将来的にはこれだけで実現可能かも) */
-					-webkit-line-clamp: 1;		/* 1行だけ見せる (今のブラウザにはこちらが必要で、そのためには上記「※A」も必要) */
-					text-overflow: ellipsis;	/* 省略記号(三点リーダー) */
+					display: -webkit-box;
+					-webkit-box-orient: vertical;
+					overflow: hidden;
+					line-clamp: 1;
+					-webkit-line-clamp: 1;
+					text-overflow: ellipsis;
 				}
-				/* リンクタイトル */
 				.cardlinktitle {
-					padding-bottom: 0.25em;		/* 内側下端の余白量 */
+					padding-bottom: 0.25em;
+					font-weight: 600;
+					color: var(--ve-text);
 				}
-				/* リンク概要文 */
 				.cardlinkdescription {
-					line-height:1.3;			/* 行の高さ */
-					color:#555;					/* 文字色 */
-					line-clamp: 2;				/* (既存指定の上書き) 最大2行まで見せる */
-					-webkit-line-clamp: 2;		/* (既存指定の上書き) 最大2行まで見せる */
+					line-height: 1.3;
+					color: var(--ve-text-sub);
+					line-clamp: 2;
+					-webkit-line-clamp: 2;
+					font-size: 0.9em;
 				}
-				/* リンクドメイン */
 				.cardlinkurl {
-					color: #999;				/* 文字色 */
+					color: var(--ve-text-mute);
+					font-size: 0.85em;
 				}
 
-		/* ----------------------------------- */
-		/* リンクカードの装飾(サイズS用の追記) */		/* 前述の「サイズS/L共通部分」と合わせて、1つのカードデザインになります。 */
-		/* ----------------------------------- */
 		.cardsize-S {
-			flex-direction: row;				/* 画像とテキストは横に並べる(Flexbox) */
+			flex-direction: row;
 		}
-			/* ▽リンクカード内の画像枠 */
 			.cardsize-S .cardlinkimage {
-				min-width: 100px;				/* 最小の横幅 */
-				min-height: 100px;				/* 最小の高さ */
-				border-radius: 6px 0 0 6px;		/* 左側だけ角丸 */
-				flex-shrink: 0;					/* 枠サイズを自動縮小させない */
+				min-width: 100px;
+				min-height: 100px;
+				border-radius: calc(var(--ve-radius) - 1px) 0 0 calc(var(--ve-radius) - 1px);
+				flex-shrink: 0;
 			}
-			/* ▽リンクカード内のテキスト枠 */
 			.cardsize-S .cardlinktextbox {
-				border-left: 1px solid #ccc;	/* 左側の枠線 */
-				justify-content:center;			/* Flexboxの上下方向での中央寄せ */
+				border-left: 1px solid var(--ve-border);
+				justify-content: center;
 			}
-				/* ▽リンクカードのテキスト枠内の3要素 */
-				.cardsize-S .cardlinktitle { order: 2; }		/* タイトルは、2番目に表示 */
-				.cardsize-S .cardlinkdescription { order: 3; }	/* 概要文　は、3番目に表示 */
-				.cardsize-S .cardlinkurl { order: 1; }			/* ドメインは、1番上に表示 */
+				.cardsize-S .cardlinktitle { order: 2; }
+				.cardsize-S .cardlinkdescription { order: 3; }
+				.cardsize-S .cardlinkurl { order: 1; }
 
-		/* ----------------------------------- */
-		/* リンクカードの装飾(サイズL用の追記) */		/* 前述の「サイズS/L共通部分」と合わせて、1つのカードデザインになります。 */
-		/* ----------------------------------- */
 		.cardsize-L {
-			flex-direction: column;			/* 画像とテキストは縦に並べる(Flexbox) */
+			flex-direction: column;
 		}
-			/* ▽リンクカード内の画像枠 */
 			.cardsize-L .cardlinkimage {
-				aspect-ratio: 1.91 / 1;		/* 画像枠の縦横比を指定= (横)1.91：(縦)1 */
-				width: 100%;				/* 横幅は枠最大に拡げる */
-				height: auto;				/* 高さは自動計算 */
-				border-radius: 6px 6px 0 0;	/* 上側だけ角丸 */
+				aspect-ratio: 1.91 / 1;
+				width: 100%;
+				height: auto;
+				border-radius: calc(var(--ve-radius) - 1px) calc(var(--ve-radius) - 1px) 0 0;
 			}
-			/* ▽リンクカード内のテキスト枠 */
 			.cardsize-L .cardlinktextbox {
-				border-top: 1px solid #ccc;	/* 上側の枠線 */
+				border-top: 1px solid var(--ve-border);
 			}
-				/* ▽リンクカードのテキスト枠内の3要素 */
-				.cardsize-L .cardlinktitle { font-weight: bold; }			/* 太字 */
-				.cardsize-L .cardlinkdescription { min-height: 2.5em; }		/* 内容量が少ない場合でも一定の高さを確保 */
+				.cardsize-L .cardlinktitle { font-weight: 600; }
+				.cardsize-L .cardlinkdescription { min-height: 2.5em; }
 				.cardsize-L .cardlinkurl {
-					border-top: 1px solid #ddd;		/* 上側の枠線 */
-					margin-top:0.5em;				/* 上側の枠線より上の余白量 */
-					padding-top:0.5em;				/* 上側の枠線より下の余白量 */
-					font-size:0.75rem;				/* 文字サイズ(小さめ) */
+					border-top: 1px solid var(--ve-border);
+					margin-top: 0.5em;
+					padding-top: 0.5em;
+					font-size: 0.75rem;
 				}
 
 	/* ---------------------------------------------- */
 	/* ▼汎用装飾(てがろぐ専用記法で書かれた場合のみ) */
 	/* ---------------------------------------------- */
-	/* D:削除(Delete) */
 	.decorationD {
-		color: #aaa;						/* 文字色 */
-		text-decoration-line: line-through;	/* 取り消し線 */
-		text-decoration-color: red;			/* 線の色 */
+		color: var(--ve-text-mute);
+		text-decoration-line: line-through;
+		text-decoration-color: #C4314B;
 	}
-	/* E:強調(Emphasis) */
 	.decorationE {
-		font-style: normal;		/* 書体 */
-		font-weight: bold;		/* 太字 */
-		color: #0a5;			/* 文字色 */
-		text-emphasis: filled circle #f80;	/* 傍点：塗りつぶしの丸形で橙色の傍点を加える */
+		font-style: normal;
+		font-weight: 700;
+		color: var(--ve-purple);
 	}
-	/* Q:引用(Quote) */
 	.decorationQ {
-		border-left: 5px double skyblue;	/* 左側の枠線 */
-		margin: 1em 0.3em 1em 1em;			/* 外側の余白 */
-		padding: 0.75em 0.5em;				/* 内側の余白 */
-		background-color: #f8f8ff;			/* 背景色 */
-		font-size: 0.95em;					/* 文字サイズ */
-		display: block;		/* ブロック化：※Ver 2.2.0以降必須の記述 */
+		border-left: 4px solid var(--ve-purple-light);
+		margin: 1em 0.3em 1em 1em;
+		padding: 0.6em 0.75em;
+		background-color: #F8F8FD;
+		font-size: 0.95em;
+		display: block;
+		color: var(--ve-text-sub);
+		border-radius: 0 var(--ve-radius) var(--ve-radius) 0;
 	}
 	.decorationQ::before,
-	.decorationQ::after {
-		content: '';	/* 標準で付加されてしまう引用符を無効にする */
-	}
-	.decorationQ + br {
-		display: none;	/* 引用直後の改行を無効化する */
-	}
-	/* S:小文字(Small) */
-	.decorationS {
-		font-size: 0.8em;
-	}
-	/* T:極小文字(Tiny) */
-	.decorationT {
-		font-size: 0.6em;
-	}
-	/* U:下線(Underline) */
+	.decorationQ::after { content: ''; }
+	.decorationQ + br { display: none; }
+	.decorationS { font-size: 0.8em; }
+	.decorationT { font-size: 0.6em; }
 	.decorationU {
-		text-decoration-line: underline;	/* 線位置 */
-		text-decoration-style: double;		/* 線種類 */
-		text-decoration-color: skyblue;		/* 線配色 */
+		text-decoration-line: underline;
+		text-decoration-style: solid;
+		text-decoration-color: var(--ve-purple);
 	}
 
 	/* ---------------------- */
-	/* ▼自由装飾用の装飾の例 */	/* 自由装飾は [F:myclass:対象文字] の記法で <span class="deco-myclass">対象文字</span> のようにマークアップされる機能です。あらかじめclassを用意しておくことで自由な装飾を個数制限なく使い分けられます。 */
-	/* ---------------------- */	/* 投稿者の自由な記述によって意図せずページが崩れてしまうのを防ぐために、適用されるclass名の先頭には必ず deco- が付加されます。 */
-	.deco-scream {
-		font-size: 1.67em;	/* 文字サイズ(1.67倍) */
-	}
-
+	/* ▼自由装飾用の装飾の例 */
+	/* ---------------------- */
+	.deco-scream { font-size: 1.67em; }
 	.deco-code {
-		display: inline-block;	/* インラインブロック化 */
-		font-family: "Consolas","Bitstream Vera Sans Mono","Courier New",Courier,monospace;	/* 等幅フォント */
-		background-color: snow;	/* 背景色 */
-		color: black;			/* 文字色 */
-		border: 1px solid #eee;	/* 枠線 */
-		border-radius: 3px;		/* 角丸 */
-		padding: 0px 3px;		/* 内側の余白量 */
+		display: inline-block;
+		font-family: "Cascadia Code", "Consolas", "Courier New", Courier, monospace;
+		background-color: #F3F2F1;
+		color: #C4314B;
+		border: 1px solid var(--ve-border);
+		border-radius: 4px;
+		padding: 0px 4px;
 	}
-
 	.deco-separator {
-		display: block;					/* ブロック化 */
-		border-bottom: 1px dotted gray;	/* 下線 */
+		display: block;
+		border-bottom: 1px solid var(--ve-border);
+		margin: 0.5em 0;
 	}
-
 	.deco-flex {
-		display: flex;				/* Flexbox */
-		gap: 1em;					/* 余白量 */
-		align-items: start;			/* 上寄せ */
-		justify-content: start;		/* 左寄せ */
-		flex-wrap: wrap;			/* 折り返し許可 */
+		display: flex;
+		gap: 1em;
+		align-items: start;
+		justify-content: start;
+		flex-wrap: wrap;
 	}
 
 	/* -------------- */
 	/* ▼埋め込み画像 */
 	/* -------------- */
-	/* ▽画像ボックス(FIGオプション指定時) */
 	.embeddedpictbox {
-		margin: 0;					/* 外側の余白を消す */
-		padding: 0;					/* 内側の余白を消す */
-		display: inline-table;		/* 横方向に並べる */
-		border-collapse: collapse;	/* displayをinline-tableにする場合に必要 */
-		border: 1px solid #e0eee0;	/* 枠線 */
-		vertical-align: top;		/* 行内では上に寄せる */
+		margin: 0;
+		padding: 0;
+		display: inline-table;
+		border-collapse: collapse;
+		border: 1px solid var(--ve-border);
+		border-radius: var(--ve-radius);
+		overflow: hidden;
+		vertical-align: top;
 	}
-		/* キャプション */
 		.embeddedpictbox figcaption {
-			display: table-caption;		/* キャプションが画像幅から外に出ないようにする */
-			caption-side: bottom;		/* キャプションの位置(上にしたければtop) */
-			font-size: 0.8em;			/* 文字サイズ */
-			text-align: center;			/* センタリング */
-			background-color: #e0eee0;	/* 背景色 */
+			display: table-caption;
+			caption-side: bottom;
+			font-size: 0.8em;
+			text-align: center;
+			background-color: var(--ve-purple-light);
+			color: var(--ve-purple-dark);
+			padding: 2px 4px;
 		}
+		.embeddedpictbox img { vertical-align: middle; }
 
-		/* 画像ボックスに含まれる画像 */
-		.embeddedpictbox img {
-			vertical-align: middle;
-		}
-
-	/* ▽画像リンク */
 	.imagelink {
 		display: inline-block;
-		line-height: 1;				/* 表示形態によっては画像の下に余計な空白が出るのを防ぐ対策 */
-		vertical-align: inherit;	/* 同上 */
+		line-height: 1;
+		vertical-align: inherit;
 	}
-
-	/* ▽画像そのもの */
 	.embeddedimage {
-		max-width: 100%;	/* 横方向にはみ出ないようにする */
-		max-height: 240px;	/* 大きくなりすぎないようにする */
-		width: auto;	/* 画像サイズを固定したい場合はここに具体的なpx値を指定するのがお勧め */
-		height: auto;	/* 高さを固定したい場合を除いて、ここは auto のままにするのがお勧め */
+		max-width: 100%;
+		max-height: 320px;
+		width: auto;
+		height: auto;
+		border-radius: var(--ve-radius);
 	}
 
-	/* ▽フラグ付き画像 (※設定や採用記法によって出力パターンが複数あるため、あらゆるパターンに対応させるべく同じスタイルを2重に指定しています。) */
-	figure.nsfw {
-		overflow: hidden;	/* ぼかし領域がfigureのボックスからはみ出ないようにする */
-	}
-	.imagelink.nsfw {
-		overflow: hidden;	/* ぼかし領域がfigureのボックスからはみ出ないようにする */
-	}
-	img.nsfw {
-		filter: blur(9px);	/* ぼかす */
-	}
+	figure.nsfw { overflow: hidden; }
+	.imagelink.nsfw { overflow: hidden; }
+	img.nsfw { filter: blur(9px); }
 
 	/* -------------- */
 	/* ▼埋め込み動画 */
 	/* -------------- */
-	/* ▽[VIDEO:キャプション]URL記法で、キャプション付きで掲載される場合の外側要素 */
 	figure.embeddedvideo {
 		margin: 0;
 		padding: 0;
 		display: flex;
 		flex-direction: column-reverse;
 	}
-		/* ▽[VIDEO:キャプション]URL記法で、キャプション付きで掲載される場合のキャプション部分 */
 		.videotitle {
 			text-align: center;
-			background-color: #dcf3dc;
+			background-color: var(--ve-purple-light);
+			color: var(--ve-purple-dark);
+			font-size: 0.85em;
+			padding: 2px 6px;
 		}
-
-	/* ▽[VIDEO]URL記法（または [VIDEO:キャプション]URL記法）で掲載されるvideo要素部分 */
 	video.embeddedvideo {
 		display: inline-block;
 		max-width: 100%;
@@ -364,268 +277,240 @@ body {
 		height: auto;
 	}
 
-	/* YouTube埋め込み */
 	@media all and (max-width: 600px) {
-		/* 小型モバイル環境のみ */
 		.embeddedmovie {
 			display: inline-block;
-			max-width: 100%;	/* はみ出ないようにする */
+			max-width: 100%;
 			width: auto;
 			height: auto;
 		}
 	}
 
 	/* --------------- */
-	/* ▼埋め込みTweet */	/* これはツイートが埋め込まれる処理「前」用の装飾です。実際に埋め込まれるツイートはTwitter側のiframeで装飾されますので、てがろぐ側では指定できません。(ただし横幅を制限することはできます。→後述) */
+	/* ▼埋め込みTweet */
 	/* --------------- */
 	blockquote.twitter-tweet {
-		background-color: #f8f8f8;
-		border: 1px dashed #ddd;
-		border-radius: 9px;
+		background-color: #F8F9FA;
+		border: 1px solid var(--ve-border);
+		border-radius: var(--ve-radius);
 		margin: 0.3em 0;
 		padding: 1em;
 		font-size: 0.95em;
-		color: #999;
-		text-shadow: 1px 1px 1px #fff;
+		color: var(--ve-text-mute);
 	}
+	div.twitter-tweet { max-width: 350px !important; }
 
-	/* ▼埋め込みツイートの横幅を強制的に制限 */
-	div.twitter-tweet {
-		max-width: 350px !important;
-	}
-
-	/* ---------------------------------------------------- */
-	/* ▼汎用装飾(てがろぐ専用記法で書かれた場合のみ)：画像 */	/* この部分は、文字装飾領域内に含まれた画像を装飾するための記述です。 */
-	/* ---------------------------------------------------- */
-	/* B:太字(Bold)に含まれる画像に対する装飾 */
-	.decorationB img {
-		box-shadow: 5px 5px 5px yellowgreen;		/* 右下に黄緑色の影を付ける */
-	}
-	/* D:削除(Delete)に含まれる画像に対する装飾 */
-	.decorationD img {
-		opacity: 0.5;	/* 半透明にする */
-	}
-	/* E:強調(Emphasis)に含まれる画像に対する装飾 */
-	.decorationE img {
-		outline: 8px ridge rgba(50, 236, 70, 0.6);		/* 浮き上がる淡緑色の枠線を付加 */
-	}
-	/* I:斜体(Italic)に含まれる画像に対する装飾 */
-	.decorationI img {
-		box-shadow: -5px 5px 5px pink;	/* 左下に黄緑色の影を付ける */
-	}
-	/* Q:引用(Quote)に含まれる画像に対する装飾 */
-	.decorationQ img {
-		vertical-align: middle;			/* 行の上下方向で真ん中に寄せる */
-	}
-	/* S:小文字(Small)に含まれる画像に対する装飾 */
-	.decorationS img {
-		border-radius: 15px;			/* 半径15pxで角丸にする */
-		vertical-align: middle;			/* 行の上下方向で真ん中に寄せる */
-	}
-	/* T:極小文字(Tiny)に含まれる画像に対する装飾 */
-	.decorationT img {
-		max-height: 75px;				/* 高さを最大75pxに抑える */
-		width: auto;					/* 横幅は縦横比を維持する */
-		vertical-align: middle;			/* 行の上下方向で真ん中に寄せる */
-	}
-	/* U:下線(Underline)に含まれる画像に対する装飾 */
-	.decorationU img {
-		width: auto;					/* 原寸で表示する */
-		height: auto;
-		max-width: 100%;				/* 横方向にはみ出ないようにする */
-	}
+	/* ▼汎用装飾：画像 */
+	.decorationB img { box-shadow: 4px 4px 8px rgba(98,100,167,0.3); }
+	.decorationD img { opacity: 0.5; }
+	.decorationE img { outline: 3px solid var(--ve-purple); border-radius: 4px; }
+	.decorationI img { box-shadow: -4px 4px 8px rgba(98,100,167,0.2); }
+	.decorationQ img { vertical-align: middle; }
+	.decorationS img { border-radius: 12px; vertical-align: middle; }
+	.decorationT img { max-height: 75px; width: auto; vertical-align: middle; }
+	.decorationU img { width: auto; height: auto; max-width: 100%; }
 
 	/* -------------------- */
 	/* ▼検索語のハイライト */
 	/* -------------------- */
 	.searchword {
 		font-weight: bold;
-		background: linear-gradient(transparent 60%, #aaf0aa 60%);
+		background: linear-gradient(transparent 55%, rgba(98,100,167,0.25) 55%);
 	}
 
 /* ========================== */
 /* ■ページ最上部(ヘッダ)領域 */
 /* ========================== */
 header {
-	display: table;				/* 段組にする */
-	width: 100%;				/* 横幅いっぱい */
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
 	box-sizing: border-box;
-	margin: 1em 0;				/* 外側の余白 */
-	padding: 0 1em;				/* 内側の余白 */
+	padding: 0 20px;
+	height: 48px;
+	background-color: var(--ve-purple);
+	box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+	position: sticky;
+	top: 0;
+	z-index: 100;
 }
 
 	/* -------------- */
 	/* ▼ヘッダ概要文 */
 	/* -------------- */
 	.description {
-		display: table-cell;	/* 段組の段 */
-		font-size: 0.75em;		/* 文字サイズ */
-		vertical-align: top;	/* 上寄せ */
-		line-height: 1.3;		/* 行間 */
+		font-size: 0.78em;
+		color: rgba(255,255,255,0.85);
+		line-height: 1.3;
+		flex: 1;
 	}
-
-		/* RSSリンク */
 		.rss a {
 			display: inline-block;
 			margin: 0 0.2em;
+			color: rgba(255,255,255,0.7);
+			font-size: 0.9em;
 		}
+		.rss a:hover { color: white; }
 
 	/* ---------------------- */
 	/* ▼コントロールリンク群 */
 	/* ---------------------- */
 	.control-links {
-		display: table-cell;	/* 段組の段 */
-		font-size: 0.85em;		/* 文字サイズ */
-		text-align: right;		/* 右寄せ */
-		min-width: 15em;		/* 最小横幅 */
+		font-size: 0.85em;
+		display: flex;
+		gap: 8px;
+		align-items: center;
 	}
-
-		/* ボタン化装飾 */
 		.control-links a {
-			display: inline-block;		/* インラインブロック化 */
-			margin: 0 0 3px 0.5em;		/* 外側の余白 */
-			padding: 0.2em 0.75em;		/* 内側の余白 */
-			text-decoration: none;		/* 下線を消す */
-			border: 1px solid green;	/* 枠線 */
-			border-radius: 5px;			/* 角丸 */
-			background-color: #efe;		/* 背景色 */
-			color: green;				/* 文字色 */
+			display: inline-block;
+			padding: 5px 14px;
+			text-decoration: none;
+			border: 1px solid rgba(255,255,255,0.6);
+			border-radius: 4px;
+			background-color: transparent;
+			color: white;
+			font-weight: 500;
+			transition: background 0.15s ease, border-color 0.15s ease;
 		}
-		/* ボタンにマウスが載った際 */
 		.control-links a:hover {
-			background-color: yellowgreen;	/* 背景色 */
-			color: white;					/* 文字色 */
-			border-color: yellowgreen;		/* 枠線色 */
+			background-color: rgba(255,255,255,0.15);
+			border-color: white;
+			color: white;
+			text-decoration: none;
 		}
 
-	/* ＝＝＝＝＝＝＝＝＝ */
-	/* ※モバイル用の調整 */
-	/* ＝＝＝＝＝＝＝＝＝ */
 	@media all and (max-width: 600px) {
-		header {
-			margin: 0.5em 0;	/* 外側の余白 */
-			padding: 0 0.5em;	/* 内側の余白 */
-		}
-		.control-links {
-			min-width: 7em;		/* 最小横幅 */
-		}
+		header { height: auto; padding: 8px 12px; flex-wrap: wrap; gap: 6px; }
+		.description { font-size: 0.7em; }
+		.control-links a { padding: 4px 10px; font-size: 0.8em; }
 	}
 
 /* ======================== */
-/* ■入力フォームの表示領域 */		/* ※これはQUICKPOST用です。新規投稿専用画面や編集画面ではCGI内蔵のCSSが使われるため、ここの記述は適用されません。 */
+/* ■入力フォームの表示領域 */
 /* ======================== */
 .postform {
-	background-color: #ffffcc;	/* 背景色 */
-	border: 1px solid #eea;
-	margin: 0.25em;			/* 外側の余白量 */
-	padding: 1em;			/* 内側の余白量 */
+	background-color: var(--ve-card);
+	border: 1px solid var(--ve-border);
+	border-radius: var(--ve-radius-lg);
+	margin: 0 0 16px 0;
+	padding: 16px;
+	box-shadow: var(--ve-shadow);
 }
-.postform p {
-	margin: 0;
-}
+.postform p { margin: 0; }
 
 	/* ------------ */
 	/* ▼本文入力欄 */
 	/* ------------ */
 	textarea.tegalogpost {
-		border: 2px #ff8c00 solid;	/* 枠線 */
-		border-radius: 0.67em;		/* 枠の角丸 */
-		background-color: white;	/* 背景色 */
-		font-size: 0.9rem;			/* 文字サイズ */
-		padding: 0.5em;				/* 内側の余白量 */
-		margin-bottom: 0.25em;		/* 外側下の余白量 */
-		box-sizing: border-box;		/* サイズ解釈方法 */
-		width: 100%;				/* 横幅 */
-		height: 4.3em;				/* 高さ */
-		overflow-wrap: break-word;	/* 折り返し方法 */
-		overflow: auto;				/* はみ出した場合の処理 */
+		border: 1px solid var(--ve-border);
+		border-radius: var(--ve-radius);
+		background-color: #F3F2F1;
+		font-size: 0.95rem;
+		font-family: inherit;
+		padding: 10px 12px;
+		margin-bottom: 8px;
+		box-sizing: border-box;
+		width: 100%;
+		height: 80px;
+		overflow-wrap: break-word;
+		overflow: auto;
+		transition: border-color 0.15s ease, background 0.15s ease;
+		resize: vertical;
 	}
-		/* ▽プレースホルダ(※入力文字数がゼロの際にだけ見える薄文字)の装飾 */
-		textarea.tegalogpost:placeholder-shown { color: #777; }			/* 通常時 */
-		textarea.tegalogpost:focus:placeholder-shown { color: #bbb; }	/* カーソルが入ったとき */
-		textarea.tegalogpost:-ms-input-placeholder { color: #aaa; }		/* for IE */
+	textarea.tegalogpost:focus {
+		border-color: var(--ve-purple);
+		background-color: white;
+		outline: none;
+		box-shadow: 0 0 0 2px rgba(98,100,167,0.15);
+	}
+	textarea.tegalogpost:placeholder-shown { color: var(--ve-text-mute); }
+	textarea.tegalogpost:focus:placeholder-shown { color: #C8C6C4; }
+	textarea.tegalogpost:-ms-input-placeholder { color: var(--ve-text-mute); }
 
-	/* 横幅800px以下の環境の場合 */
 	@media all and (max-width: 800px) {
-		textarea.tegalogpost {
-			font-size: 16px;	/* 文字サイズ */
-			padding: 0.4em;		/* 内側の余白量 */
-		}
+		textarea.tegalogpost { font-size: 16px; }
 	}
 
 	/* ------------------------------------------------ */
 	/* ▼投稿コントロール部分(ボタンや字数カウンタなど) */
 	/* ------------------------------------------------ */
-	.line-control {
-		margin: 0.25em 0;	/* 外側の余白量 */
-	}
+	.line-control { margin: 6px 0; }
 
 	/* ------------ */
 	/* ▼投稿ボタン */
 	/* ------------ */
 	.postbutton {
-		display: inline-block;		/* インラインブロック化 */
-		background: #ff8c00;		/* 背景色 */
-		color: white;				/* 文字色 */
-		font-size: 1rem;			/* 文字サイズ */
-		font-weight: bold;			/* 太字 */
-		text-decoration: none;		/* 下線を消す */
-		padding: 0.25em 0.75em;		/* 内側の余白量 */
-		border: 1px solid #ff8c00;	/* 枠線 */
-		border-radius: 1em;			/* 枠の角丸 */
+		display: inline-block;
+		background: var(--ve-purple);
+		color: white;
+		font-size: 0.9rem;
+		font-weight: 600;
+		font-family: inherit;
+		text-decoration: none;
+		padding: 6px 20px;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+		transition: background 0.15s ease, box-shadow 0.15s ease;
 	}
-	/* ▼投稿ボタンにマウスが載ったとき */
 	.postbutton:hover {
-		background-color: gold;	/* 背景色 */
-		border-color: orange;	/* 枠線色 */
+		background-color: var(--ve-purple-hover);
+		box-shadow: 0 2px 6px rgba(98,100,167,0.35);
+		color: white;
+		text-decoration: none;
 	}
 
 	/* ------------------ */
 	/* ▼文字装飾ボタン群 */
 	/* ------------------ */
-	/* 掲載領域全体 */ .decoBtns { display: inline-block; margin-top: 0.5em; }
-	/* 全ボタン装飾 */ .decoBtns input { min-width: 32px; min-height: 28px; margin:1px; background-color:#eee; border: 1px solid #aaa; cursor: pointer; border-radius: 3px; font-size: 14px; vertical-align: middle; }
-	/* マウス載る際 */ .decoBtns input:hover { background-color:#e5f1fb; border-color: #0078d7; }
-	/* 太字  :B */ .decoBtnB { font-weight: bold; }
-	/* 取消線:D */ .decoBtnD { text-decoration: line-through; text-decoration-color: red; text-decoration-style: double; }
-	/* 強調  :E */ .decoBtnE { font-weight: bold; color: blue; }
-	/* 斜体  :I */ .decoBtnI { font-style: italic; }
-	/* 引用  :Q */ .decoBtnQ {  }
-	/* 小さめ:S */ .decoBtnS {  }
-	/* 極小  :T */ .decoBtnT { font-size: 11px !important; }
-	/* 下線  :U */ .decoBtnU { text-decoration: underline; text-decoration-color: red; }
-	/* 文字色:C */ .decoBtnC { color: red; }
-	/* 背景色:M */ .decoBtnM { color: blue; }
+	.decoBtns { display: inline-block; margin-top: 6px; }
+	.decoBtns input {
+		min-width: 30px;
+		min-height: 26px;
+		margin: 1px;
+		background-color: #F3F2F1;
+		border: 1px solid var(--ve-border);
+		cursor: pointer;
+		border-radius: 4px;
+		font-size: 13px;
+		vertical-align: middle;
+		transition: background 0.1s ease;
+	}
+	.decoBtns input:hover {
+		background-color: var(--ve-purple-light);
+		border-color: var(--ve-purple);
+	}
+	.decoBtnB { font-weight: bold; }
+	.decoBtnD { text-decoration: line-through; text-decoration-color: #C4314B; }
+	.decoBtnE { font-weight: bold; color: var(--ve-purple); }
+	.decoBtnI { font-style: italic; }
+	.decoBtnQ { }
+	.decoBtnS { }
+	.decoBtnT { font-size: 11px !important; }
+	.decoBtnU { text-decoration: underline; text-decoration-color: var(--ve-purple); }
+	.decoBtnC { color: #C4314B; }
+	.decoBtnM { color: var(--ve-purple); }
 
-	/* ＝＝＝＝＝＝＝＝＝ */
-	/* ※モバイル用の調整 */
-	/* ＝＝＝＝＝＝＝＝＝ */
 	@media all and (min-width: 800px) {
-		/* ▼文字装飾ボタン群 */
 		.decoBtns { margin-top: 0; }
 	}
 	@media all and (max-width: 600px) {
-		.postform {
-			margin: 0.5em;
-			padding: 0.75em 0.5em;
-		}
+		.postform { margin: 0 0 12px 0; padding: 12px; }
 	}
 
-	/* ▼直近画像挿入ボタン周り */
-	.recentimginsertbtns { margin:0 0.5em; }
-	.recentimginsert { display:inline-block; vertical-align:middle; }
-	.recentimginsert img { display:block; }
+	.recentimginsertbtns { margin: 0 0.5em; }
+	.recentimginsert { display: inline-block; vertical-align: middle; }
+	.recentimginsert img { display: block; }
 
 	/* -------------------------------- */
-	/* ▼カテゴリ選択チェックボックス群 */	/* ★Ver 3.0.0以降で使用 */
+	/* ▼カテゴリ選択チェックボックス群 */
 	/* -------------------------------- */
-	.catChecks { font-size:0.9em; padding-top: 0.5em; }
-	.catChecks label { display:inline-block; cursor:pointer; margin:0 0.75em 0 0; }
-	.catChecks label:hover { text-decoration:underline; }
-	.catChecks input { min-width:0; min-height:0; margin-right:0.2em; }
-
-	/* 投稿欄下部：「鍵付き」チェックボックスと「個別鍵」ボタンの間を詰める一時的なスタイル */
-	.funcUIs .catChecks { margin:0 0.75em 0 0; }
+	.catChecks { font-size: 0.9em; padding-top: 6px; }
+	.catChecks label { display: inline-block; cursor: pointer; margin: 0 0.75em 0 0; }
+	.catChecks label:hover { text-decoration: underline; color: var(--ve-purple); }
+	.catChecks input { min-width: 0; min-height: 0; margin-right: 0.2em; accent-color: var(--ve-purple); }
+	.funcUIs .catChecks { margin: 0 0.75em 0 0; }
 	.funcUIs .catChecks label { margin: 0; }
 
 
@@ -633,340 +518,254 @@ header {
 /* ■メイン(ログ掲載)領域 */
 /* ====================== */
 .mainarea {
-	margin: 1em;			/* 外側の余白量 */
-	padding: 1.2em 2em;		/* 内側の余白量 */
+	margin: 0;
+	padding: 20px;
 	box-sizing: border-box;
-	background-color: white;	/* 背景色 */
-	border: 1px solid #95ee00;	/* 枠線 */
-	border-radius: 2em;			/* 角丸 */
+	background-color: transparent;
 }
 
 	/* -------------------- */
 	/* ▼ページタイトル区画 */
 	/* -------------------- */
 	.pagetitle {
-		text-align: center;		/* 中央寄せ */
-		margin: 0;				/* 外側の余白量 */
-		padding: 0.75em 0;		/* 内側の余白量 */
+		text-align: left;
+		margin: 0 0 4px 0;
+		padding: 20px 0 8px 0;
 	}
-
-	/* ページタイトルのリンク */
 	.pagetitle a {
-		text-decoration: none;	/* 下線を消す */
-		color: black;			/* 文字色 */
+		text-decoration: none;
+		color: var(--ve-text);
+		font-size: 1.3rem;
+		font-weight: 700;
+		letter-spacing: -0.2px;
 	}
-	/* ページタイトルのリンクにマウスが載った際 */
 	.pagetitle a:hover {
-		text-decoration: underline;	/* 下線を加える */
-		color: green;				/* 文字色 */
+		color: var(--ve-purple);
+		text-decoration: none;
+	}
+	.pagetitle .subtitle {
+		display: block;
+		font-size: 0.65rem;
+		font-weight: 400;
+		color: var(--ve-text-sub);
+		margin-top: 2px;
 	}
 
 	/* ---------- */
 	/* ▼更新日時 */
 	/* ---------- */
 	.modified {
-		text-align: center;		/* 中央寄せ */
-		font-size: 0.95em;		/* 文字サイズ */
-		color: chocolate;		/* 文字色 */
-		font-weight: bold;		/* 太字 */
+		text-align: left;
+		font-size: 0.8em;
+		color: var(--ve-text-mute);
+		font-weight: 400;
+		margin-bottom: 16px;
 	}
 
-	/* ＝＝＝＝＝＝＝＝＝ */
-	/* ※モバイル用の調整 */
-	/* ＝＝＝＝＝＝＝＝＝ */
 	@media all and (max-width: 600px) {
-		.mainarea {
-			margin: 0.5em;		/* 外側の余白 */
-			padding: 0.5em;		/* 内側の余白 */
-		}
-		.pagetitle {
-			padding: 0.5em 0;	/* 内側の余白 */
-		}
-		.pagetitle small {
-			display: inline-block;
-			font-size: 1.1rem;
-		}
-		.modified {
-			font-size: 0.8em;
-		}
+		.mainarea { padding: 12px; }
+		.pagetitle { padding: 12px 0 6px 0; }
+		.pagetitle a { font-size: 1.1rem; }
+		.modified { font-size: 0.75em; }
 	}
 
 	/* ---------------------------------------------------- */
 	/* ▼上部概要＋表示対象の限定時などの「限定条件」表示枠 */
 	/* ---------------------------------------------------- */
 	.noticebox {
-		margin: 2em 0;				/* 外側の余白 */
-		padding: 0;					/* 内側の余白 */
-		border-width: 2px 0;		/* 枠線の太さ */
-		border-color: #6dae00;		/* 枠線の色 */
-		border-style: solid;		/* 枠線の種類 */
-		background-color: #ffffcc;	/* 背景色 */
+		margin: 0 0 16px 0;
+		padding: 0;
+		background-color: var(--ve-card);
+		border: 1px solid var(--ve-border);
+		border-radius: var(--ve-radius-lg);
+		box-shadow: var(--ve-shadow);
+		overflow: hidden;
 	}
 
-		/* 上部(限定表示や件数) */
 		.noticehead {
-			display: table;				/* 段組 */
-			width: 100%;				/* 横幅いっぱい */
-			box-sizing: border-box;
-			margin: 0;					/* 外側の余白 */
-			padding: 0.35em;			/* 内側の余白 */
-			font-size: 1.1em;			/* 文字サイズ */
-			background-color: #6dae00;	/* 背景色 */
-			color: white;				/* 文字色 */
-		}
-		.noticehead > span {
-			display: table-cell;		/* 段組の段 */
-		}
-
-			/* 限定条件 */
-			.situation {
-				font-weight: bold;	/* 太字 */
-			}
-
-			/* 該当件数枠 */
-			.targetposts {
-				text-align: right;		/* 右寄せ */
-				font-weight: normal;	/* 書体をリセット */
-				min-width: 5.5em;		/* 最小横幅 */
-			}
-
-		/* 下部(概要や検索窓など) */
-		.noticebody {
-			display: table;				/* 段組 */
-		}
-		.noticebody > div {
-			display: table-cell;		/* 段組の段 */
-		}
-		.noticebody > div:first-child {
-			/* 先頭のセルが最大幅を取るようにする */
+			display: flex;
 			width: 100%;
 			box-sizing: border-box;
+			margin: 0;
+			padding: 10px 16px;
+			font-size: 0.95em;
+			background-color: var(--ve-purple);
+			color: white;
+			align-items: center;
+			justify-content: space-between;
 		}
+		.noticehead > span { }
 
-		/* ………………………… */
+			.situation { font-weight: 600; }
+			.targetposts {
+				text-align: right;
+				font-weight: 400;
+				font-size: 0.9em;
+				min-width: 5em;
+				opacity: 0.9;
+			}
+
+		.noticebody {
+			display: flex;
+			flex-wrap: wrap;
+			padding: 12px 16px;
+			gap: 12px;
+		}
+		.noticebody > div { flex: 1; min-width: 200px; }
+
 		/* ▼フリースペース区画 */
-		/* ………………………… */
-		.freespacearea {
-			margin: 0;		/* 外側の余白量 */
-			padding: 0;		/* 内側の余白量 */
-		}
-		/* ▼見出し */
+		.freespacearea { margin: 0; padding: 0; flex: 2 1 300px; }
 		.freespacearea .cornertitle {
-			margin: 0.75em 0.75em 0.05em 0.75em;	/* 外側の余白量 */
-			font-weight: bold;						/* 太字 */
-			color: #aa5;							/* 文字色 */
-			text-shadow: 1px 1px 1px white; 		/* 文字の影 */
+			margin: 0 0 4px 0;
+			font-weight: 600;
+			font-size: 0.85em;
+			color: var(--ve-purple);
+			text-transform: uppercase;
+			letter-spacing: 0.3px;
 		}
-
-			/* ▽フリースペースの編集リンク */
 			.freespaceedit {
-				margin-left: 0.5em;		/* 左側の余白 */
-				font-weight: normal;	/* 太字リセット */
-				font-size: 0.7em;		/* 文字サイズ */
+				margin-left: 0.5em;
+				font-weight: 400;
+				font-size: 0.75em;
+				color: var(--ve-text-mute);
 			}
-
-			/* ▽フリースペースの本文 */
 			.freespacebody {
-				margin: 0 0.75em 0.75em 0.75em;	/* 外側の余白量 */
-				padding: 0;						/* 内側の余白量 */
-				font-size: 0.9em;	/* 文字サイズ */
-				line-height: 1.35;	/* 行の高さ */
-			}
-
-		/* ……………………………… */
-		/* ▼日付プルダウンメニュー */
-		/* ……………………………… */
-		.datepullbox {
-			margin: 0;					/* 外側の余白量 */
-			padding: 0.75em;			/* 内側の余白量 */
-			border-left: 1px dashed green;	/* 左枠線 */
-			min-width: 270px;			/* 最低横幅 */
-		}
-		/* ▼見出し */
-		.datepullbox .cornertitle {
-			font-weight: bold;		/* 太字 */
-			margin: 0;				/* 外側の余白 */
-			color: green;			/* 文字色 */
-		}
-
-			/* ▽日付フォーム */
-			.datelimitbox {
-				margin: 0;		/* 外側の余白量 */
-				padding: 0;		/* 内側の余白量 */
-			}
-
-				/* 日付プルダウンメニュー自体のデザイン */
-				.datelimitbox select {
-					border: 2px solid #8a8;			/* 枠線 */
-					padding: 0.25em 0.5em 0.35em;	/* 内側の余白 */
-				}
-
-				/* 日付限定の「表示」ボタン */
-				.datelimitbox .submitbutton {
-					display: inline-block;		/* インラインブロック化 */
-					margin: 0 0 0 3px;			/* 外側の余白 */
-					padding: 0.25em 0.67em;		/* 内側の余白 */
-					background-color: green;	/* 背景色 */
-					color: white;				/* 文字色 */
-					border: 1px solid green;	/* 枠線 */
-					border-radius: 1em;			/* 角丸 */
-					font-size: 0.9em;			/* 文字サイズ */
-					font-weight: bold;			/* 太字 */
-				}
-				/* 日付限定の「表示」ボタンにマウスが載った際 */
-				.datelimitbox .submitbutton:hover {
-					background-color: #0c0;		/* 背景色 */
-					color: white;				/* 文字色 */
-				}
-
-			/* ▽昇順/降順選択ラジオボタン区画 */
-			.datelimitboxoptions {
-				display: block;			/* ブロック化 */
-				font-size: 0.9em;		/* 文字サイズ */
-			}
-
-			/* ▽ラジオボタンのラベル */
-			.datelimitboxoptions label {
-				display: inline-block;	/* インラインブロック化 */
-				margin-right: 0.25em;	/* 外側右の余白量 */
-			}
-
-		/* ………… */
-		/* ▼検索窓 */
-		/* ………… */
-		.searcharea {
-			margin: 0;					/* 外側の余白量 */
-			padding: 0.75em;			/* 内側の余白量 */
-			border-left: 1px dashed green;	/* 左枠線 */
-			min-width: 270px;			/* 最低横幅 */
-		}
-		/* ▼見出し */
-		.searcharea .cornertitle {
-			font-weight: bold;		/* 太字 */
-			margin: 0;				/* 外側の余白 */
-			color: green;			/* 文字色 */
-		}
-
-			/* ▽検索フォーム */
-			.searchbox {
-				width: auto;
-				margin: auto;		/* 外側の余白量 */
-			}
-				/* 検索語の入力欄 */
-				.queryinput {
-					border: 2px solid #8a8;		/* 枠線 */
-					border-radius: 0.5em;		/* 角丸 */
-					font-size: 1em;				/* 文字サイズ */
-					padding: 0.25em 0.5em;		/* 内側の余白 */
-				}
-				/* 検索ボタン */
-				.searchbox .submitbutton {
-					display: inline-block;		/* インラインブロック化 */
-					margin: 0 0 0 3px;			/* 外側の余白 */
-					padding: 0.25em 0.67em;		/* 内側の余白 */
-					background-color: green;	/* 背景色 */
-					color: white;				/* 文字色 */
-					border: 1px solid green;	/* 枠線 */
-					border-radius: 1em;			/* 角丸 */
-					font-size: 0.9em;			/* 文字サイズ */
-					font-weight: bold;			/* 太字 */
-				}
-				.searchbox .submitbutton:hover {
-					background-color: #0c0;		/* 背景色 */
-					color: white;				/* 文字色 */
-				}
-
-			/* ▽検索対象を限定するチェックボックス */
-			.searchtarget {
 				margin: 0;
-				font-size: 0.9em;	/* 文字サイズ */
-				line-height: 1.3;	/* 行の高さ */
+				padding: 0;
+				font-size: 0.9em;
+				line-height: 1.4;
+				color: var(--ve-text-sub);
 			}
 
-		/* ＝＝＝＝＝＝＝＝＝ */
-		/* ※モバイル用の調整 */
-		/* ＝＝＝＝＝＝＝＝＝ */
-		@media all and (max-width: 1024px) {	/* 横幅1024px以下 */
-
-			/* 下部(概要や検索窓など) */
-			.noticebody {
-				display: block;
-				text-align: center;
-			}
-			.noticebody > div {
-				display: inline-block;
-				text-align: left;
-				vertical-align: top;
-			}
-
-			/* フリースペース */
-			.freespacearea {
-				border-bottom: 1px dashed #aca;
-			}
-
-			/* 日付プルダウンメニューと検索窓 */
-			.datepullbox,
-			.searcharea {
-				border-left: none;
-			}
-
+		/* ▼日付プルダウンメニュー */
+		.datepullbox {
+			margin: 0;
+			padding: 0;
+			min-width: 200px;
 		}
-		@media all and (max-width: 600px) {		/* 横幅600px以下 */
-			/* 日付プルダウンメニュー */
-			.datepullbox {
-				border-bottom: 1px dotted #cec;
-			}
-				.targetposts {
-					font-size: 0.75em;
+		.datepullbox .cornertitle {
+			font-weight: 600;
+			font-size: 0.85em;
+			margin: 0 0 4px 0;
+			color: var(--ve-purple);
+			text-transform: uppercase;
+			letter-spacing: 0.3px;
+		}
+			.datelimitbox { margin: 0; padding: 0; }
+				.datelimitbox select {
+					border: 1px solid var(--ve-border);
+					border-radius: var(--ve-radius);
+					padding: 4px 8px;
+					font-family: inherit;
+					font-size: 0.9em;
+					color: var(--ve-text);
+					background-color: #F3F2F1;
 				}
+				.datelimitbox select:focus {
+					border-color: var(--ve-purple);
+					outline: none;
+				}
+				.datelimitbox .submitbutton {
+					display: inline-block;
+					margin: 0 0 0 4px;
+					padding: 4px 12px;
+					background-color: var(--ve-purple);
+					color: white;
+					border: none;
+					border-radius: 4px;
+					font-size: 0.85em;
+					font-weight: 500;
+					cursor: pointer;
+					transition: background 0.15s ease;
+				}
+				.datelimitbox .submitbutton:hover { background-color: var(--ve-purple-hover); }
+			.datelimitboxoptions { display: block; font-size: 0.85em; margin-top: 4px; }
+			.datelimitboxoptions label { display: inline-block; margin-right: 0.25em; }
+
+		/* ▼検索窓 */
+		.searcharea { margin: 0; padding: 0; min-width: 200px; }
+		.searcharea .cornertitle {
+			font-weight: 600;
+			font-size: 0.85em;
+			margin: 0 0 4px 0;
+			color: var(--ve-purple);
+			text-transform: uppercase;
+			letter-spacing: 0.3px;
+		}
+			.searchbox { width: auto; margin: 0; }
+				.queryinput {
+					border: 1px solid var(--ve-border);
+					border-radius: var(--ve-radius);
+					font-size: 0.9em;
+					font-family: inherit;
+					padding: 4px 10px;
+					background-color: #F3F2F1;
+					transition: border-color 0.15s ease;
+				}
+				.queryinput:focus {
+					border-color: var(--ve-purple);
+					outline: none;
+					background-color: white;
+				}
+				.searchbox .submitbutton {
+					display: inline-block;
+					margin: 0 0 0 4px;
+					padding: 4px 12px;
+					background-color: var(--ve-purple);
+					color: white;
+					border: none;
+					border-radius: 4px;
+					font-size: 0.85em;
+					font-weight: 500;
+					cursor: pointer;
+					transition: background 0.15s ease;
+				}
+				.searchbox .submitbutton:hover { background-color: var(--ve-purple-hover); }
+			.searchtarget { margin: 4px 0 0; font-size: 0.85em; line-height: 1.3; }
+
+		@media all and (max-width: 768px) {
+			.noticebody { flex-direction: column; gap: 10px; }
 		}
 
 	/* -------------- */
 	/* ▼日付境界バー */
 	/* -------------- */
 	.dateseparator {
-		margin: 1.5em 0;				/* 外側の余白量 */
-		padding: 0.5em 0;				/* 内側の余白量 */
-		font-weight: bold;				/* 太字 */
-		border-bottom: 1px dashed #bdb;	/* 下線 */
+		margin: 20px 0 8px 0;
+		padding: 6px 0;
+		font-weight: 600;
+		font-size: 0.85em;
+		color: var(--ve-purple);
+		border-bottom: 2px solid var(--ve-purple-light);
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
 	}
-
-	/* ▼日付境界バーの表示文字列の先頭に付加する記号 */
 	.dateseparator::before {
-		content: '▼';			/* 何も付け加えたくない場合はこの1行を消して下さい */
-		font-size: 1.4em;
-		color: darkgreen;
+		content: '';
 	}
-
-	/* ▼日付境界バー内のリンク(ボタン) */
 	.dateseparator a {
-		display: inline-block;	/* インラインブロック化 */
-		margin-left: 0.75em;	/* 外側左の余白量 */
-		background-color: #cec;	/* 背景色 */
-		color: green;			/* 文字色 */
-		font-size: 0.75em;		/* 文字サイズ */
-		font-weight: normal;	/* 太字を解除 */
-		border: 1px solid #6ead00;	/* 枠線 */
-		border-radius: 7px;		/* 枠の角丸 */
-		padding: 0px 1em;		/* 内側の余白量 */
-		text-decoration: none;	/* 下線を消す */
-		vertical-align:middle;	/* 上下の中心寄せ */
+		display: inline-block;
+		margin-left: 0.75em;
+		background-color: var(--ve-purple-light);
+		color: var(--ve-purple);
+		font-size: 0.8em;
+		font-weight: 500;
+		border: 1px solid var(--ve-purple-light);
+		border-radius: 12px;
+		padding: 1px 10px;
+		text-decoration: none;
+		vertical-align: middle;
+		transition: background 0.15s ease;
 	}
-	/* ▼日付境界バー内のリンク(ボタン)にマウスが載ったとき */
 	.dateseparator a:hover {
-		background-color: #6ead00;	/* 背景色 */
-		color: white;				/* 文字色 */
-		border-color: green;		/* 枠線の色 */
+		background-color: var(--ve-purple);
+		color: white;
+		border-color: var(--ve-purple);
+		text-decoration: none;
 	}
 
-	/* ＝＝＝＝＝＝＝＝＝ */
-	/* ※モバイル用の調整 */
-	/* ＝＝＝＝＝＝＝＝＝ */
 	@media all and (max-width: 600px) {
-		.dateseparator {
-			margin-bottom: 0;
-			border-bottom: none;
-		}
+		.dateseparator { margin-bottom: 0; }
 	}
 
 
@@ -974,278 +773,242 @@ header {
 /* ■投稿ボックス(一発言)ごとの表示 */
 /* ================================ */
 .onelogbox {
-	margin: 1.5em 0;					/* 外側の余白 */
-	padding: 1em 0 2em 0;				/* 内側の余白 */
-	border-bottom: 1px dashed #6dae00;	/* ボックス下部の枠線 */
+	background-color: var(--ve-card);
+	border: 1px solid var(--ve-border);
+	border-radius: var(--ve-radius-lg);
+	margin: 0 0 12px 0;
+	padding: 16px;
+	box-shadow: var(--ve-shadow);
+	transition: box-shadow 0.15s ease;
+}
+.onelogbox:hover {
+	box-shadow: var(--ve-shadow-hover);
 }
 
 	/* …………………… */
 	/* ▼投稿の補足表示 */
 	/* …………………… */
 	.onelogsupplement {
-		float: right;		/* 右寄せ */
-		font-size: 0.75em;	/* 文字サイズ */
+		float: right;
+		font-size: 0.72em;
+		color: var(--ve-text-mute);
+		display: flex;
+		gap: 6px;
+		align-items: center;
 	}
+	.onelogsupplement a {
+		color: var(--ve-text-mute);
+		text-decoration: none;
+		padding: 2px 6px;
+		border: 1px solid var(--ve-border);
+		border-radius: 4px;
+		background: #F3F2F1;
+		transition: background 0.1s ease, color 0.1s ease;
+	}
+	.onelogsupplement a:hover {
+		background: var(--ve-purple-light);
+		color: var(--ve-purple);
+		text-decoration: none;
+	}
+	.length { color: var(--ve-text-mute); font-size: 0.9em; }
 
 	/* …………………… */
 	/* ▼投稿の情報表示 */
 	/* …………………… */
 	.oneloginfo {
-		margin: 0;			/* 外側の余白 */
-		color: #585;		/* 文字色 */
-		text-align: left;	/* 左寄せ */
+		margin: 0 0 10px 0;
+		color: var(--ve-text-sub);
+		text-align: left;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex-wrap: wrap;
 	}
 
 		/* ‥‥‥‥‥‥‥‥‥ */
-		/* ▼投稿日時のリンク */
+		/* ▼投稿日時表示 */
 		/* ‥‥‥‥‥‥‥‥‥ */
 		.postdate {
-			display: inline-block;		/* インラインブロック化 */
-			background-color: #cceecc;	/* 背景色 */
-			color: #050;				/* 文字色 */
-			text-shadow: 1px 1px 1px white,  -1px 1px 1px white,  1px -1px 1px white,  -1px -1px 1px white;	/* 影 */
-			border-radius: 0.5em;		/* 角丸 */
-			margin: 0;					/* 外側の余白 */
-			padding: 0.5em 1em;			/* 内側の余白 */
-			line-height: 1;				/* 行の高さ */
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			background-color: transparent;
+			color: var(--ve-text-sub);
+			border-radius: 0;
+			margin: 0;
+			padding: 0;
+			line-height: 1;
+			font-size: 0.85em;
 		}
-		/* 日付 */
-		.postdate .date {
-			font-weight: bold;			/* 太字 */
-		}
-		/* 時刻 */
-		.postdate .time {
-			display: inline-block;
-			font-size: 0.8em;			/* 文字サイズ */
-		}
-		/* 経過時間 */
-		.postdate .past {
-			display: inline-block;
-			font-size: 0.7em;			/* 文字サイズ */
-		}
+		.postdate .date { font-weight: 500; color: var(--ve-text); }
+		.postdate .time { font-size: 0.9em; color: var(--ve-text-mute); }
+		.postdate .past { font-size: 0.85em; color: var(--ve-text-mute); }
 
-			/* New!サイン */
 			.newsign {
-				display: inline-block;	/* インラインブロック化 */
-				color: crimson;			/* 文字色 */
-				font-size: 0.5em;		/* 文字サイズ */
-				font-weight: bold;		/* 太字 */
+				display: inline-block;
+				background-color: #C4314B;
+				color: white;
+				font-size: 0.6em;
+				font-weight: 700;
+				border-radius: 3px;
+				padding: 1px 4px;
+				vertical-align: middle;
 			}
 
 		/* ‥‥‥‥‥‥‥‥ */
 		/* ▼投稿者情報など */
 		/* ‥‥‥‥‥‥‥‥ */
 		.postedby {
-			font-size: 0.8em;		/* 文字サイズ */
+			font-size: 0.85em;
+			color: var(--ve-text-sub);
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
 		}
 
-			/* 投稿番号 */
 			.postid {
 				display: inline-block;
-				margin: 0 0.67em;
+				margin: 0 2px;
+				font-size: 0.9em;
 			}
-				/* 投稿番号リンク */
 				.postid a {
 					text-decoration: none;
+					color: var(--ve-text-mute);
 				}
 				.postid a:hover {
 					text-decoration: underline;
+					color: var(--ve-purple);
 				}
 
-			/* ユーザ情報リンク枠 */
 			.usericonlink {
 				text-decoration: none;
+				display: inline-flex;
+				align-items: center;
+				gap: 4px;
+				color: var(--ve-purple);
+				font-weight: 600;
 			}
 			.usericonlink:hover {
 				text-decoration: underline;
+				color: var(--ve-purple-hover);
 			}
-				/* ユーザアイコン */
-				.iconarea {
-				}
-					/* ‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥ */
-					/* ▼ユーザアイコン画像の表示サイズ調整はここ */
-					/* ‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥ */
+				.iconarea { display: inline-flex; align-items: center; }
 					img.usericon {
-						width: 16px;			/* ユーザアイコン画像の横幅（固定） */
-						height: 16px;			/* ユーザアイコン画像の高さ（固定） */
-						vertical-align: -15%;	/* アイコン画像の配置調整 */
+						width: 24px;
+						height: 24px;
+						border-radius: 50%;
+						vertical-align: middle;
+						border: 2px solid var(--ve-purple-light);
 					}
 
 	/* …………… */
 	/* ▼投稿本文 */
 	/* …………… */
 	.comment {
-		margin: 0.75em 0;	/* 外側の余白 */
-		padding: 0;			/* 内側の余白 */
-		line-height: 1.5;	/* 行の高さ */
+		margin: 4px 0 0 0;
+		padding: 0;
+		line-height: 1.6;
+		font-size: 0.95em;
+		color: var(--ve-text);
 	}
 
-		/* ‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥ */
-		/* ▼本文内に含まれるハッシュタグリンク */
-		/* ‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥‥ */
 		.comment .taglink {
-			display: inline-block;	/* インラインブロック化 */
-			margin: 0 3px;			/* 外側の余白量 */
-			text-decoration: none;	/* 下線を消す */
-			word-break:break-all;	/* 自動リンクのはみ出しを防ぐ */
+			display: inline-block;
+			margin: 0 2px;
+			text-decoration: none;
+			color: var(--ve-purple);
+			font-weight: 500;
+			word-break: break-all;
 		}
-		/* ▼ハッシュタグリンクにマウスが載ったとき */
 		.comment .taglink:hover {
-			color: blue;					/* 文字色 */
-			border-color: white;			/* 枠線の色 */
-			text-decoration: underline;		/* 下線を引く */
+			color: var(--ve-purple-hover);
+			text-decoration: underline;
 		}
 
-		/* ‥‥‥‥‥‥‥‥‥‥‥‥‥‥ */
-		/* ▼続きを読むリンク（ボタン） */		/* ※注：「続きを読む」機能は、JavaScriptが無効な閲覧環境では機能せず、その場合はボタンも表示されません。 */
-		/* ‥‥‥‥‥‥‥‥‥‥‥‥‥‥ */
-		/* ▽ボタン枠の装飾(共通) */
+		/* ▼続きを読むボタン */
 		.readmorebutton {
-			display: inline-block;	/* インラインブロック化 */
-			padding: 1px 0.5em;		/* 内側の余白 */
-			margin: 0 1px;			/* 外側の余白 */
-			border: 1px solid #bbb;	/* 枠線の装飾 */
-			border-radius: 0.5em;	/* 枠線の角丸 */
+			display: inline-block;
+			padding: 2px 10px;
+			margin: 0 2px;
+			border: 1px solid var(--ve-border);
+			border-radius: 4px;
+			transition: background 0.15s ease;
 		}
-		/* ▽ボタン表面の装飾(共通) */
 		.readmorebutton:link,
 		.readmorebutton:visited {
-			background-color: #eee;	/* 背景色(グラデーション非対応の環境のみ) */
-			background-image: linear-gradient( 0deg, #ccc, #ddd 55%, white );	/* 背景グラデーション */
-			color: darkblue;		/* 文字色 */
-			text-decoration: none;	/* リンク装飾を消す */
+			background-color: #F3F2F1;
+			color: var(--ve-purple);
+			text-decoration: none;
 		}
-		/* ▽ボタンにマウスが載った際の装飾(共通) */
 		.readmorebutton:hover {
-			background-image: none;		/* グラデーションなし */
-			background-color: #00cccc;	/* 背景色 */
-			color: white;				/* 文字色 */
-			text-decoration: underline;	/* 下線を加える */
+			background-color: var(--ve-purple-light);
+			color: var(--ve-purple);
+			text-decoration: none;
 		}
+		.readmorebutton.readmoreopen { font-size: 0.9em; }
+		.readmorebutton.readmoreclose { font-size: 0.75em; }
 
-		/* ▽開く（続きを読む）ボタン専用の装飾 */
-		.readmorebutton.readmoreopen {
-			font-size: 0.95em;		/* 文字サイズ */
-		}
-
-		/* ▽閉じる（畳む）ボタン専用の装飾 */
-		.readmorebutton.readmoreclose {
-			font-size: 0.75em;		/* 文字サイズ */
-		}
-
-		/* ‥‥‥‥‥‥‥ */
-		/* ▼折り畳み空間 */		/* details要素＋summary要素で実現されており、JavaScriptが無効でも動作します。 */
-		/* ‥‥‥‥‥‥‥ */
-		/* ▽ボタンカバー */
-		.foldswitch {
-			width: fit-content;		/* 横幅を中身のサイズに制限 */
-		}
-		/* ▽ボタン */
+		/* ▼折り畳み空間 */
+		.foldswitch { width: fit-content; }
 		.foldlabel {
-			display: inline-block;	/* インラインブロック化 */
-			padding:0.25rem 0.5rem;	/* 内側の余白 */
-			border:1px solid #bcb;	/* 枠線の装飾 */
-			border-radius:5px;		/* 枠線の角丸 */
-			background-color: #ded;	/* 背景色(グラデーション非対応の環境のみ) */
-			background-image: linear-gradient( 0deg, #cdc, #ded 55%, white );	/* 背景グラデーション */
-			color: darkblue;		/* 文字色 */
-			line-height: 1;			/* 行高 */
-			cursor: pointer;		/* マウス形状をポインタに */
+			display: inline-block;
+			padding: 3px 10px;
+			border: 1px solid var(--ve-border);
+			border-radius: 4px;
+			background-color: #F3F2F1;
+			color: var(--ve-purple);
+			line-height: 1;
+			cursor: pointer;
+			font-size: 0.9em;
+			transition: background 0.15s ease;
 		}
-		/* ▽マウスが載った際の装飾(共通) */
 		.foldlabel:hover {
-			background-image: none;		/* グラデーションなし */
-			background-color: #3ba;		/* 背景色 */
-			color: white;				/* 文字色 */
+			background-color: var(--ve-purple-light);
 		}
-		/* ▽折り畳まれている空間 */
 		.foldedarea {
-			border-left:3px solid yellowgreen;	/* 左側の枠線 */
-			margin: 0.25rem 0 0 0.125rem;		/* 外側の余白 */
-			padding: 0.25rem 0.5rem;			/* 内側の余白 */
+			border-left: 3px solid var(--ve-purple-light);
+			margin: 6px 0 0 2px;
+			padding: 4px 10px;
 		}
 
-		/* ‥‥‥‥‥‥ */
 		/* ▼カテゴリ名 */
-		/* ‥‥‥‥‥‥ */
-		.categories {
-		}
-			/* ▽カテゴリリンク1つ */
+		.categories { }
 			.categorylink {
 				display: inline-block;
-				text-decoration: none;		/* リンクの下線を消す */
+				text-decoration: none;
+				color: var(--ve-purple);
+				font-size: 0.8em;
+				background-color: var(--ve-purple-light);
+				padding: 1px 8px;
+				border-radius: 12px;
+				transition: background 0.1s ease;
 			}
-			/* ▽カテゴリリンクにマウスが載ったとき */
 			.categorylink:hover {
-				text-decoration: underline;	/* 下線を表示 */
+				background-color: var(--ve-purple);
+				color: white;
+				text-decoration: none;
 			}
-			/* ▽カテゴリ間のセパレータ */
 			.catseparator {
 				display: inline-block;
-				margin: 0 2px;			/* 左右に1pxの余白 */
-				color: gray;			/* 文字色 */
+				margin: 0 2px;
+				color: var(--ve-text-mute);
 			}
-
-				/* ▽カテゴリアイコン */
 				.categoryicon img {
-					height: 1.2em;
+					height: 1.1em;
 					width: auto;
 					vertical-align: text-top;
 					margin: 0 1px;
 				}
 
-	/* ＝＝＝＝＝＝＝＝＝ */
-	/* ※モバイル用の調整 */
-	/* ＝＝＝＝＝＝＝＝＝ */
-	@media all and (max-width: 600px) {		/* 横幅600px以下 */
-		.onelogbox {
-			margin: 0;
-			padding: 1em 0 0 0;
-			border-bottom: none;
-		}
+	@media all and (max-width: 600px) {
+		.onelogbox { margin: 0 0 8px 0; padding: 12px; }
 		.onelogsupplement {
-			text-align: center;
-			background-color: #f5f5f5;
-			color: gray;
-			font-size: 0.6em;
-			width: 5em;
-			margin-top: 0.25em;
+			float: none;
+			display: flex;
+			justify-content: flex-end;
+			margin-bottom: 6px;
 		}
-			.onelogsupplement span {
-				display: inline-block;
-			}
-			.length {
-				font-size: 0.8em;
-			}
-
-		.postedby {
-			display: inline-block;
-		}
-	}
-
-	@media all and (max-width: 374px) {		/* 横幅374px以下 */
-		.postdate {
-			padding: 0.5em 0.5em;
-		}
-		.postdate .time {
-			font-size: 0.7em;
-		}
-	}
-
-	@media all and (max-width: 350px) {		/* 横幅350px以下 */
-		.postdate .date {
-			font-size: 0.85em;
-		}
-		.postdate .time {
-			font-size: 0.6em;
-		}
-		.editlink {
-			font-size: 0.75em;
-		}
-		.newsign {
-			font-size: 0.25em;
-			letter-spacing: -1px;
-		}
+		.postedby { flex-wrap: wrap; }
 	}
 
 
@@ -1255,664 +1018,511 @@ header {
 .passkeyform {
 	display: inline-block;
 	margin: 0;
-	padding: 0.6em;
-	background-color: #efe;
-	border: 1px solid #cec;
-	border-radius: 0.25em;
+	padding: 12px 16px;
+	background-color: #F8F8FD;
+	border: 1px solid var(--ve-purple-light);
+	border-radius: var(--ve-radius);
 }
-
-	/* ▼鍵違いエラーの表示 */
 	.passkeyerror {
 		display: block;
 		color: white;
-		background-color: #ff8c00;
-		font-weight: bold;
+		background-color: #C4314B;
+		font-weight: 600;
 		line-height: 1;
-		margin: 0 0 0.5em 0;
-		padding: 0.33em 0.25em;
+		margin: 0 0 8px 0;
+		padding: 5px 8px;
+		border-radius: 4px;
 	}
-
-	/* ▼入力フォーム枠 */
-	.passkeybox {
-		display: block;
-	}
-
-		/* ▼入力欄前のガイド文 */
-		.passkeyguide {
-			margin-right: 0.1em;
-		}
-		/* ▼鍵入力欄 */
+	.passkeybox { display: block; }
+		.passkeyguide { margin-right: 0.1em; color: var(--ve-text-sub); }
 		.passkeyinput {
 			width: 10em;
 			margin: 0 0.25em 3px 0;
+			border: 1px solid var(--ve-border);
+			border-radius: 4px;
+			padding: 4px 8px;
 		}
-		/* ▼送信ボタン */
-		.passkeysubmit {
+		.passkeyinput:focus {
+			border-color: var(--ve-purple);
+			outline: none;
 		}
 
 
 /* ====================================================================== */
-/* ■一発言だけが表示される際に追加表示されるユーティリティリンク群の装飾 */	/* 各投稿の個別ページでのみ表示される囲みナビ用の装飾です。表示項目の取捨選択や詳細な装飾方法は https://www.nishishi.com/cgi/tegalog/custom/#customizecss-utilitylinkbox をご覧下さい。 */
+/* ■一発言だけが表示される際に追加表示されるユーティリティリンク群の装飾 */
 /* ====================================================================== */
 .utilitylinks {
-	margin: 2em 2.5em 3em 2.5em;	/* 外側の余白量 */
-	padding: 1em 0;					/* 内側の余白量 */
-	border: 1px solid #7a7;			/* 枠線 */
-	border-radius: 1em;				/* 枠の角丸 */
-	background-color: #f5ffe5;		/* 背景色 */
-	font-size: 0.9em;				/* 文字サイズ */
+	margin: 16px 0 20px 0;
+	padding: 14px 16px;
+	border: 1px solid var(--ve-border);
+	border-radius: var(--ve-radius-lg);
+	background-color: #F8F8FD;
+	font-size: 0.9em;
+	box-shadow: var(--ve-shadow);
 }
-/* ▼ナビのリンクリスト */
 .utilitylinks ul {
-	color: darkgreen;			/* 文字色 */
-	margin: 0.5em;				/* 外側の余白 */
-	padding: 0 0 0 1em;			/* 内側の余白 */
-	list-style-type: none;		/* リスト先頭記号の省略 */
+	color: var(--ve-purple-dark);
+	margin: 4px 0;
+	padding: 0 0 0 1em;
+	list-style-type: none;
 }
-.utilitylinks ul ul {
-	list-style-type: disc;		/* リスト先頭記号 */
-}
+.utilitylinks ul ul { list-style-type: disc; }
 
 @media all and (max-width: 767px) {
-	.utilitylinks {
-		margin: 1.5em 1.25em
-	}
+	.utilitylinks { margin: 10px 0; }
 }
 
 /* ========================== */
 /* ■ページナビゲーション領域 */
 /* ========================== */
 .pagenavi {
-	text-align: center;		/* 中央寄せ */
+	text-align: center;
+	margin: 8px 0 4px 0;
 }
 
-	/* ------------------------------------ */
-	/* ▼ページ前後移動リンク群ボックス全体 */
-	/* ------------------------------------ */
-	.pagelinks {
-		margin: 0.15em;		/* 外側の余白 */
-	}
+	.pagelinks { margin: 4px; }
+	.pagelinks a { font-weight: 600; color: var(--ve-purple); }
 
-	/* ▼ページ移動リンクの文字 */
-	.pagelinks a {
-		font-weight: bold;	/* 太字 */
-	}
-
-	/* -------------------------------- */
-	/* ▼ページ番号リンク群ボックス全体 */
-	/* -------------------------------- */
-	p.pagenums {
-		margin: 0.5em;		/* 外側の余白 */
-	}
-
-	/* ▼ページ番号リンクの数字 */
+	p.pagenums { margin: 6px; }
 	.pagenums a.pagenumlink {
-		margin: 0px 2px 0px 2px;	/* 外側の余白 */
-		padding: 0.2em 0.5em;		/* 内側の余白 */
-		font-size: 1em;				/* 文字サイズ */
-		font-weight: bold;			/* 太字 */
+		margin: 0 2px;
+		padding: 4px 10px;
+		font-size: 0.9em;
+		font-weight: 600;
+		border-radius: 4px;
+		transition: background 0.15s ease;
 	}
-	/* ▽現在のページ番号の装飾 */
 	a.pagenumhere {
-		text-decoration: none;		/* リンク装飾を消す */
-		background-color: skyblue;	/* 背景色 */
-		color: white;				/* 文字色 */
-		border-radius: 1em;			/* 角丸 */
+		text-decoration: none;
+		background-color: var(--ve-purple);
+		color: white;
+		border-radius: 4px;
 	}
-	/* ▽ページ番号リンクにマウスが載った際の装飾 */
 	a.pagenumlink:hover {
-		text-decoration: none;		/* リンク装飾を消す */
-		background-color: orange;	/* 背景色 */
-		color: white;				/* 文字色 */
-		border-radius: 0.3em;		/* 角丸 */
+		text-decoration: none;
+		background-color: var(--ve-purple-light);
+		color: var(--ve-purple);
+		border-radius: 4px;
 	}
 
-	/* ------------------------------------ */
-	/* ▼限定解除リンク(＝HOMEに戻るリンク) */
-	/* ------------------------------------ */
 	.pagehome {
-		margin: 0.15em;		/* 外側の余白 */
-		font-weight: bold;	/* 太字 */
+		margin: 4px;
+		font-weight: 600;
+		color: var(--ve-purple);
 	}
 
 /* ========== */
 /* ■サブ領域 */
 /* ========== */
 .subarea {
-	margin: 1em;			/* 外側の余白量 */
-	padding: 1.5em;			/* 内側の余白量 */
+	margin: 0;
+	padding: 20px;
 	box-sizing: border-box;
-	background-color: white;	/* 背景色 */
-	border: 1px solid #95ee00;	/* 枠線 */
-	border-radius: 2em;			/* 角丸 */
+	background-color: transparent;
 }
 
 	/* ------------ */
 	/* ▼段組の構成 */
 	/* ------------ */
 	.columnbox {
-		display: flex;				/* 段組 */
+		display: flex;
 		box-sizing: border-box;
 		width: 100%;
+		gap: 16px;
 	}
-		.columnbox > div {
-			flex: 1;				/* 段の幅（均等） */
-		}
+		.columnbox > div { flex: 1; }
 		.columnbox > div:not(:first-child) {
-			/* 先頭以外の段に対して */
-			border-left: dashed 1px #ccc;	/* 左側の枠線 */
-			padding-left: 1em;				/* 左側の余白 */
+			border-left: 1px solid var(--ve-border);
+			padding-left: 16px;
 		}
 
-	/* 段組の2行目以降 */
 	.columnbox + .columnbox {
-		margin-top: 1em;
-		padding-top: 1em;
-		border-top: 1px dashed #ccc;
+		margin-top: 16px;
+		padding-top: 16px;
+		border-top: 1px solid var(--ve-border);
+	}
+
+	/* サブ領域の各ウィジェットカード */
+	.subarea .datelistarea,
+	.subarea .hashtaglistarea,
+	.subarea .categoryarea,
+	.subarea .calendararea,
+	.subarea .latestpostarea,
+	.subarea .imagelistarea,
+	.subarea .complexsearcharea {
+		background-color: var(--ve-card);
+		border: 1px solid var(--ve-border);
+		border-radius: var(--ve-radius-lg);
+		padding: 14px 16px;
+		margin: 0 0 14px 0;
+		box-shadow: var(--ve-shadow);
 	}
 
 	/* ------------------------------ */
 	/* ▼日付一覧リスト・日付検索区画 */
 	/* ------------------------------ */
-	.datelistarea {
-		margin: 0;	/* 外側の余白量 */
-		padding: 0;	/* 内側の余白量 */
-	}
-	/* ▼見出し */
-	.datelistarea .cornertitle {
-		margin: 0;							/* 外側の余白量 */
-		font-weight: bold;					/* 太字 */
-		color: #969;						/* 文字色 */
-		text-shadow: 1px 1px 1px white;		/* 文字の影 */
+	.datelistarea { margin: 0; }
+	.datelistarea .cornertitle,
+	.hashtaglistarea .cornertitle,
+	.categoryarea .cornertitle,
+	.calendararea .cornertitle,
+	.latestpostarea .cornertitle,
+	.imagelistarea .cornertitle,
+	.complexsearcharea .cornertitle {
+		margin: 0 0 8px 0;
+		font-weight: 700;
+		font-size: 0.78em;
+		color: var(--ve-purple);
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		border-bottom: 2px solid var(--ve-purple-light);
+		padding-bottom: 6px;
 	}
 
-		/* …………………………… */
-		/* ▼日付リンクリスト区画 */
-		/* …………………………… */
-		/* ▽日付リスト(年単位) */
 		.datelimitlist {
-			margin: 0.5em 0;		/* 外側の余白量 */
-			padding: 0 0 0 20px;	/* 内側の余白量 */
-			padding: 0.5em 0.5em 0.5em 1.5em;		/* 内側の余白量 */
-			border-radius: 0.5em;	/* 角丸 */
+			margin: 6px 0;
+			padding: 4px 4px 4px 18px;
+			border-radius: var(--ve-radius);
 		}
-		/* ▽日付リスト(月単位) */
 		.datelimitsublist {
-			margin: 0;				/* 外側の余白量 */
-			padding: 0 0 0 5px;		/* 内側の余白量 */
-			list-style-type: none;	/* リストの先頭記号(なし) */
-			font-size: 0.9em;		/* 文字サイズ */
+			margin: 0;
+			padding: 0 0 0 6px;
+			list-style-type: none;
+			font-size: 0.9em;
 		}
-			/* ――――――――――――――――――――――――― */
-			/* ▽年表記が単独で存在する場合に、月表示を横に並べる */	/* 縦に並べたい場合は、この区画を削除して下さい。 */
-			/* ――――――――――――――――――――――――― */
 			.datelimitlist .datelimitsublist .datelimit-month {
 				display: inline-block;
 				margin-right: 0.9em;
 			}
-			/* ―――――――――――――――――――――――――――――――――――― */
-			/* ▽年表記が単独で存在する場合に、月リンク内に含まれる年表記を非表示にする */	/* 年表記も表示したい場合は、この区画を削除して下さい。(詳細解説→ https://www.nishishi.com/cgi/tegalog/custom/#customizecss-datelist ) */
-			/* ―――――――――――――――――――――――――――――――――――― */
-			.datelimitlist .datelimitsublist .year {
-				display: none;
-			}
-
-		/* ▽日付リスト内の該当件数 */
+			.datelimitlist .datelimitsublist .year { display: none; }
 		.datelimitlist .num {
-			font-size: 0.85em;		/* 文字サイズ */
-			color: #66a;			/* 文字色 */
-			margin-left: 0.3em;		/* 外側左の余白量 */
+			font-size: 0.85em;
+			color: var(--ve-text-mute);
+			margin-left: 4px;
 		}
 
 	/* ------------------------ */
 	/* ▼ハッシュタグリスト区画 */
 	/* ------------------------ */
-	.hashtaglistarea {
-		margin: 0;	/* 外側の余白量 */
-		padding: 0;	/* 内側の余白量 */
-	}
-	/* ▼見出し */
-	.hashtaglistarea .cornertitle {
-		margin: 0;							/* 外側の余白量 */
-		font-weight: bold;					/* 太字 */
-		color: #585;						/* 文字色 */
-		text-shadow: 1px 1px 1px white;		/* 文字の影 */
-	}
-		/* ▽ハッシュタグリスト */
+	.hashtaglistarea { margin: 0; }
 		.hashtaglist {
-			list-style-type: none;	/* リストの先頭記号(なし) */
-			margin: 0.5em 0;		/* 外側の余白量 */
-			padding: 0.75em;		/* 内側の余白量 */
-			border-radius: 0.5em;	/* 角丸 */
-			line-height: 1.5;		/* 行の高さ */
+			list-style-type: none;
+			margin: 4px 0;
+			padding: 4px 0;
+			line-height: 1.8;
 		}
-
-		/* ▽ハッシュタグリストの1項目 */
-		.hashtaglist li {
-			display: inline-block;	/* インラインブロック化(横に並べる) */		/* ※ハッシュタグ一覧を横に並べたくない場合は、この行を削除して下さい。 */
-		}
-
-		/* ▽ハッシュタグリスト内の該当件数 */
+		.hashtaglist li { display: inline-block; }
 		.hashtaglist .num {
-			font-size: 0.9em;		/* 文字サイズ */
-			color: #00a;			/* 文字色 */
-			margin-left: 0.25em;	/* 外側左の余白量 */
+			font-size: 0.8em;
+			color: var(--ve-text-mute);
+			margin-left: 2px;
+		}
+		/* ハッシュタグのリンク */
+		.hashtaglist .taglink {
+			display: inline-block;
+			padding: 2px 8px;
+			margin: 2px;
+			border-radius: 12px;
+			background-color: var(--ve-purple-light);
+			color: var(--ve-purple);
+			text-decoration: none;
+			font-size: 0.85em;
+			transition: background 0.1s ease;
+		}
+		.hashtaglist .taglink:hover {
+			background-color: var(--ve-purple);
+			color: white;
+			text-decoration: none;
 		}
 
 	/* -------------------- */
 	/* ▼カテゴリツリー区画 */
 	/* -------------------- */
-	.categoryarea {
-		margin: 0 0 1em 0;					/* 外側の余白量 */
-		padding: 0 0 1em 0;					/* 内側の余白量 */
-	}
-	/* ▼見出し */
-	.categoryarea .cornertitle {
-		margin: 0;							/* 外側の余白量 */
-		font-weight: bold;					/* 太字 */
-		color: #585;						/* 文字色 */
-		text-shadow: 1px 1px 1px white;		/* 文字の影 */
-	}
-	.categoryTree {
-	}
-		/* ▽カテゴリツリー */
-		.categoryTree ul {
-			padding-left: 30px;
-			list-style-type: disc;
+	.categoryarea { margin: 0; }
+	.categoryTree { }
+		.categoryTree ul { padding-left: 20px; list-style-type: none; }
+		.categoryTree ul li::before {
+			content: '›';
+			color: var(--ve-purple-light);
+			margin-right: 4px;
 		}
-		/* ▽カテゴリツリー内の該当件数 */
+		.categoryTree a { color: var(--ve-purple); text-decoration: none; }
+		.categoryTree a:hover { text-decoration: underline; }
 		.categoryTree .num {
 			display: inline-block;
-			margin-left: 0.4em;
-			font-size: 0.9em;
-			color: #aaa;
+			margin-left: 4px;
+			font-size: 0.85em;
+			color: var(--ve-text-mute);
 		}
-
-		/* ………………………………………………………………………………………… */
-		/* ▼カテゴリツリー内の各要素（アイコン・カテゴリ名・該当件数・概要等） */
-		/* ………………………………………………………………………………………… */
-		/* ▽カテゴリアイコン */
 		.categoryTree .caticon img {
-			height: 1.2em;				/* アイコンの高さを1.2文字分に制限する */
-			width: auto;				/* アイコンの横幅は自動調整する */
-			vertical-align: text-top;	/* アイコンの上端位置をテキストの上端に合わせる */
+			height: 1.1em;
+			width: auto;
+			vertical-align: text-top;
 		}
-
-		/* ▽カテゴリ名 */
-		.categoryTree .cattext {
-		}
-
-		/* 間隔調整：カテゴリアイコンとカテゴリ名が並ぶ際には間隔を空ける */
+		.categoryTree .cattext { }
 		.categoryTree .caticon + .cattext,
-		.categoryTree .cattext + .caticon {
-			margin-left: 3px;
-		}
-
-		/* ▽該当件数 */
-		.categoryTree .num {
-			display: inline-block;
-			margin-left: 0.4em;
-			font-size: 0.9em;
-			color: #aaa;
-		}
-
-		/* ▽カテゴリ概要文 */
+		.categoryTree .cattext + .caticon { margin-left: 3px; }
 		.categoryTree .catdescription {
 			font-size: smaller;
-			color: #555;
+			color: var(--ve-text-mute);
 		}
 
 	/* ---------------- */
 	/* ▼複合検索窓区画 */
 	/* ---------------- */
-	.complexsearcharea {
-		margin: 0 0 1em 0;					/* 外側の余白量 */
-		padding: 0 0 1em 0;					/* 内側の余白量 */
-	}
-	/* ▼見出し */
-	.complexsearcharea .cornertitle {
-		margin: 0;							/* 外側の余白量 */
-		font-weight: bold;					/* 太字 */
-		color: #585;						/* 文字色 */
-		text-shadow: 1px 1px 1px white;		/* 文字の影 */
-	}
-
-		/* ▽検索フォーム形式の切り替えリンク */
-		.siwtchsearchbox {
-			font-size: 0.8em;
-		}
-
-		/* ▽複合検索フォーム */
-		#complexsearch {
-			display: none;	/* 複合検索窓は、最初は非表示にしておく */
-		}
-
-			/* 検索オプションリスト */
+	.complexsearcharea { margin: 0; }
+		.siwtchsearchbox { font-size: 0.8em; }
+		#complexsearch { display: none; }
 			.searchoptions {
 				font-size: 0.9em;
-				margin: 0.75em 0 1em 1em;
-				padding: 0 0 0 0.5em;
+				margin: 8px 0 12px 10px;
+				padding: 0 0 0 6px;
 			}
-
-			/* 項目名 */
 			.solabel {
 				display: inline-block;
 				min-width: 5em;
 			}
-
-			/* セレクトボックス */
 			.searchoptions select {
 				max-width: 175px;
+				border: 1px solid var(--ve-border);
+				border-radius: 4px;
+				padding: 3px 6px;
 			}
 
 	/* -------------------- */
 	/* ▼新着投稿リスト区画 */
 	/* -------------------- */
-	.latestpostarea {
-		margin: 0 0 1em 0;					/* 外側の余白量 */
-		padding: 0 0 1em 0;					/* 内側の余白量 */
-	}
-	/* ▼見出し */
-	.latestpostarea .cornertitle {
-		margin: 0;							/* 外側の余白量 */
-		font-weight: bold;					/* 太字 */
-		color: #585;						/* 文字色 */
-		text-shadow: 1px 1px 1px white;		/* 文字の影 */
-	}
-		/* ▽新着投稿グリスト */
+	.latestpostarea { margin: 0; }
 		.latestpostlist {
-			margin: 0;			/* 外側の余白量 */
-			padding: 0.6em 0.5em 0.3em 1.7em;		/* 内側の余白量 */
-			line-height: 1.25;		/* 行の高さ */
+			margin: 0;
+			padding: 4px 4px 4px 18px;
+			line-height: 1.4;
 		}
-			/* 各項目 */
-			.latestpostlist li {
-				margin: 0.75em 0;
-			}
-			/* タイトルリンク以外の項目 */
+			.latestpostlist li { margin: 6px 0; }
 			.latestpostlist span {
 				display: inline-block;
 				font-size: 0.8em;
 			}
-				.latestpostlist .postdate { color: gray; background:none; padding:0; }	/* 投稿日付 */
-				.latestpostlist .posttime { color: gray; }	/* 投稿時刻 */
-				.latestpostlist .username { color: #558855; }	/* 投稿者名 */
-				.latestpostlist .userid   { color: #555588; }	/* 投稿者ID */
-				.latestpostlist .postid   { color: gray; }		/* 投稿番号 */
-				.latestpostlist .length   { color: gray; }	/* 本文文字数 */
+			.latestpostlist .postdate { color: var(--ve-text-mute); background: none; padding: 0; }
+			.latestpostlist .posttime { color: var(--ve-text-mute); }
+			.latestpostlist .username { color: var(--ve-purple); font-weight: 500; }
+			.latestpostlist .userid   { color: var(--ve-text-sub); }
+			.latestpostlist .postid   { color: var(--ve-text-mute); }
+			.latestpostlist .length   { color: var(--ve-text-mute); }
+			.latestpostlist a { color: var(--ve-text); text-decoration: none; }
+			.latestpostlist a:hover { color: var(--ve-purple); text-decoration: underline; }
 
 	/* -------------------- */
 	/* ▼画像一覧リスト区画 */
 	/* -------------------- */
-	.imagelistarea {
-		margin: 0 0 1em 0;					/* 外側の余白量 */
-		padding: 0 0 1em 0;					/* 内側の余白量 */
-	}
-	/* ▼見出し */
-	.imagelistarea .cornertitle {
-		margin: 0;							/* 外側の余白量 */
-		font-weight: bold;					/* 太字 */
-		color: #585;						/* 文字色 */
-		text-shadow: 1px 1px 1px white;		/* 文字の影 */
-	}
-
-		/* ………………………………………… */
-		/* ▼新着画像リスト内の各画像の装飾 */	/* ここで画像の縦横サイズを制限しておかないと、原寸で表示されてしまいますので注意して下さい！ */
-		/* ………………………………………… */
+	.imagelistarea { margin: 0; }
 		.imagelistbox {
-			margin: 0;				/* 外側の余白量 */
-			text-align: center;		/* センタリング */
+			margin: 0;
+			text-align: center;
 		}
-			/* ▽画像リストの1項目枠 */
 			.imagelistitem {
 				display: inline-block;
-				width: 30%;				/* 横方向に少なくとも3つは並べたい(※後のmax-widthの影響で4つ以上並ぶこともある) */
-				max-width: 100px;		/* 横幅最大値 */
-				max-height: 100px;		/* 高さ最大値 */
-				margin: 1%;				/* 周囲の余白量 */
-				vertical-align: middle;	/* 枠の下部に余計な空白ができるのを防ぐ */
-				overflow: hidden;		/* 画像がぼかされている場合に、ぼかしが枠からはみ出ないようにする */
+				width: 30%;
+				max-width: 90px;
+				max-height: 90px;
+				margin: 1%;
+				vertical-align: middle;
+				overflow: hidden;
+				border-radius: var(--ve-radius);
+				border: 1px solid var(--ve-border);
 			}
-
-				/* ▽画像リストの1項目内の画像そのもの */
 				.imagelistbox .oneimage {
 					width: 100%;
-					height: auto;			/* 画像の高さは自動調整 */
-					aspect-ratio: 1/1;		/* 画像を正方形にする */
-					object-fit: cover;		/* 縦横比が合わなければトリミング */
-					vertical-align: middle;	/* 画像下部に余計な空白ができるのを防ぐ */
+					height: auto;
+					aspect-ratio: 1/1;
+					object-fit: cover;
+					vertical-align: middle;
 				}
-
-		/* ▼総数・総サイズの情報 */
 		.imagesinfo {
-			margin: 0.25em 0;		/* 外側の余白量(上下→左右) */
-			text-align: right;		/* 右寄せ */
+			margin: 6px 0;
+			text-align: right;
+			font-size: 0.8em;
+			color: var(--ve-text-mute);
 		}
-			.totalimgfiles {
-				font-size: 0.9em;		/* 文字サイズ */
-			}
-			.totalimgsizes {
-				font-size: 0.8em;		/* 文字サイズ */
-			}
 
 	/* ---------------- */
 	/* ▼カレンダー区画 */
 	/* ---------------- */
-	.calendararea {
-		margin: 0;	/* 外側の余白量 */
-		padding: 0;	/* 内側の余白量 */
-	}
-	/* ▼見出し */
-	.calendararea .cornertitle {
-		margin: 0;							/* 外側の余白量 */
-		font-weight: bold;					/* 太字 */
-		color: #585;						/* 文字色 */
-		text-shadow: 1px 1px 1px white;		/* 文字の影 */
-	}
-
-		/* ▽カレンダーテーブル */
+	.calendararea { margin: 0; }
 		.calendar {
-			border-collapse: collapse;	/* 枠を結合 */
-			border: 1px solid #8cd98c;	/* テーブル外側の枠線 */
-			margin: 1em 0;				/* 外側の余白 */
+			border-collapse: collapse;
+			border: 1px solid var(--ve-border);
+			border-radius: var(--ve-radius);
+			margin: 8px 0;
+			width: 100%;
+			overflow: hidden;
 		}
 		.calendar th,
 		.calendar td {
-			border: 1px solid #ace3ac;	/* テーブル内側の枠線 */
-			padding: 2px;				/* セル内側の余白 */
-			text-align: center;			/* 中央寄せ */
-			font-size: 0.9em;			/* 文字サイズ */
-			line-height: 1;				/* 行の高さ */
+			border: 1px solid var(--ve-border);
+			padding: 3px;
+			text-align: center;
+			font-size: 0.85em;
+			line-height: 1;
 		}
-			/* 年月キャプション */
 			.calendar caption {
-				color: darkgreen;		/* 文字色 */
+				color: var(--ve-purple-dark);
+				font-weight: 600;
+				margin-bottom: 2px;
 			}
-
-			/* 曜日行 */
 			.daysofweek th {
-				background-color: #dbf3db;
-				font-weight: normal;
-				padding: 6px 0;
-				font-size: 0.8em;
-				line-height: 1;
+				background-color: var(--ve-purple-light);
+				color: var(--ve-purple-dark);
+				font-weight: 600;
+				padding: 5px 0;
+				font-size: 0.78em;
 			}
-
-			/* 日付数値の装飾（リンクになる場合も、ならない場合も共通） */
 			.calendar a,
 			.calendar .nolink {
-				display: inline-block;	/* インラインブロック化 */
-				border-radius: 50%;		/* 角丸 */
-				padding: 0.4em;			/* 内側の余白 */
-				width: 1.2em;			/* 横幅 */
-				height: 1.1em;			/* 高さ */
+				display: inline-block;
+				border-radius: 50%;
+				padding: 3px;
+				width: 1.4em;
+				height: 1.2em;
 				background-color: transparent;
 			}
-
-			/* 日付数値のリンク（※リンクになる場合だけの装飾） */
 			.calendar td a {
-				text-decoration: none;		/* 下線を消す */
-				background-color: #ace3ac;	/* 背景色 */
-				color: black;				/* 文字色 */
+				text-decoration: none;
+				background-color: var(--ve-purple-light);
+				color: var(--ve-purple-dark);
 			}
-			/* 日付数値のリンクにマウスが載った際 */
 			.calendar td a:hover {
-				background-color: green;	/* 背景色 */
-				color: white;				/* 文字色 */
+				background-color: var(--ve-purple);
+				color: white;
 			}
-
-			/* 今日の枠（カレンダー内での「今日」のセルだけの装飾） */
-			.today {
-				background-color: #ffffcc;	/* 背景色 */
-			}
+			.today { background-color: #FFF8F0; }
 
 	/* ------------------------------ */
 	/* ▼カレンダーヒートマップの装飾 */
 	/* ------------------------------ */
 	.calendarheatmap {
-		display: flex;			/* 週単位で出力されるdiv要素を横に並べる必要があるためflex必須 */
-		flex-direction: row;	/* flexで横に並べる必要があるためrow指定必須 */
-		gap: 3px;				/* 週と週との隙間(余白)サイズ */
-		margin: 1rem auto;		/* 外側の余白量：左右センタリング */
-		padding: 5px;			/* 内側の余白量：月名や曜日名を表示する場合は（文字サイズやブロックサイズによっては）若干はみ出るので、少なくとも右端と下端には余白を少し設けておかないとスクロールバーが出る可能性が高まります。 */
-		width: fit-content;		/* 横幅を内容量に合わせる */
-		max-width: 100%;		/* 横幅の最大サイズ */
-		box-sizing: border-box;	/* この指定がないと、左右のpaddingの分だけ横にはみ出てしまって横スクロールバーが出ます。 */
-		overflow: auto;			/* はみ出た分はスクロールで表示する（主に画面幅の狭いモバイル端末向け） */
-
-		--chm-box-size:	9px;	/* ヒートマップ1ブロックの縦横サイズ */
-		--chm-fontsize: 8px;	/* 月名・曜日名の文字サイズ */
+		display: flex;
+		flex-direction: row;
+		gap: 3px;
+		margin: 1rem auto;
+		padding: 5px;
+		width: fit-content;
+		max-width: 100%;
+		box-sizing: border-box;
+		overflow: auto;
+		--chm-box-size: 9px;
+		--chm-fontsize: 8px;
 	}
-		/* ▽1週間分の枠 */
-		.chmWeek {
-			display: flex;			/* 1週のデータは縦に並べる必要があるためflex必須 */
-			flex-direction: column;	/* flexで縦に並べる必要があるためcolumn指定必須 */
-			gap: 3px;				/* ヒートマップブロック間の隙間(余白)サイズ */
+		.chmWeek { display: flex; flex-direction: column; gap: 3px; }
+		.weekhead {
+			display: block;
+			font-size: var(--chm-fontsize);
+			width: var(--chm-box-size);
+			height: var(--chm-box-size);
 		}
-			/* ▽1週間枠の先頭(月名) */
-			.weekhead {
+		.chmDay {
+			display: block;
+			border: 1px solid #d5d5d5;
+			border-radius: 2px;
+			width: var(--chm-box-size);
+			height: var(--chm-box-size);
+			background-color: #E8E8F0;
+		}
+			.chmDay time,
+			.chmDay b { display: none; }
+		.weekNames { flex: 1; }
+			.weekNames span {
 				display: block;
-				font-size: var(--chm-fontsize);	/* 文字サイズ(CSS変数参照) */
-				width: var(--chm-box-size);		/* 横幅(CSS変数参照) */
-				height: var(--chm-box-size);	/* 高さ(CSS変数参照) */
-			}
-			/* ▽ヒートマップ内の1ブロック */
-			.chmDay {
-				display: block;
-				border: 1px solid #d5d5d5;		/* 枠線 */
-				border-radius: 2px;				/* 角丸 */
-				width: var(--chm-box-size);		/* 横幅(CSS変数参照) */
-				height: var(--chm-box-size);	/* 高さ(CSS変数参照) */
-				background-color: gold;		/* ※後述の「ヒートマップの配色」指定が充分ならこの色(gold)が使われることはありません。指定漏れに気付きやすくするため、デフォルト色を分かりやすい色にしています。 */
+				border: 1px solid white;
+				width: 2em;
+				height: var(--chm-box-size);
+				font-size: var(--chm-fontsize);
+				line-height: var(--chm-fontsize);
+				text-align: right;
 			}
 
-				/* ▽各ブロックに含まれる日付や該当件数は非表示にする（※これらはヒートマップ以外の用途や、JavaScript等からデータを取得したい場合のために出力しているデータであり、表示には使わない前提の要素群です。） */
-				.chmDay time,
-				.chmDay b { display: none; }
-
-			/* ▽曜日名列(ヒートマップ左端列)の追加装飾 */
-			.weekNames {
-				flex: 1;
-			}
-				.weekNames span {
-					display: block;
-					border: 1px solid white;			/* 枠線(※白色で上書きすることで消す／本当に消すと高さがズレるので) */
-					width: 2em;							/* 横幅 */
-					height: var(--chm-box-size);		/* 高さ(CSS変数参照) */
-					font-size: var(--chm-fontsize);		/* 文字サイズ(CSS変数参照) */
-					line-height: var(--chm-fontsize);	/* 行高も上記に合わせる */
-					text-align: right;					/* 右寄せ */
-				}
-
-		/* ▼ヒートマップの配色 */
-		.exist0 { background-color: #ffffff; border-color: #d5d5d5; }	/* 投稿なしのブロックの色 */
-		.exist1 { background-color: #ccf4d5; border-color: #c3ecca; }	/* 1件の投稿があるブロックの色 */
-		.exist2 { background-color: #bcf1c9; border-color: #b4e8be; }	/* 2件の投稿があるブロックの色 */
-		.exist3 { background-color: #aceebe; border-color: #a5e4b3; }	/* 3件の投稿があるブロックの色 */
-		.exist4 { background-color: #99eaad; border-color: #93dfa2; }	/* 　：　：　： */
-		.exist5 { background-color: #87e69f; border-color: #83da94; }
-		.exist6 { background-color: #76e39e; border-color: #73d586; }
-		.exist7 { background-color: #64df83; border-color: #62d078; }
-		.exist8 { background-color: #52db75; border-color: #52cb6a; }
-		.exist9 { background-color: #4ac26b; border-color: #3eb860; }
+		/* ▼ヒートマップの配色 (紫系) */
+		.exist0  { background-color: #F3F2F1; border-color: #E1DFDD; }
+		.exist1  { background-color: #D2D2EE; border-color: #C8C8E8; }
+		.exist2  { background-color: #BBBCE8; border-color: #B2B2E0; }
+		.exist3  { background-color: #A4A6E0; border-color: #9A9CD6; }
+		.exist4  { background-color: #8D8FD6; border-color: #8486CC; }
+		.exist5  { background-color: #7678C8; border-color: #6E70BC; }
+		.exist6  { background-color: #6567BC; border-color: #5E60B0; }
+		.exist7  { background-color: #5557B0; border-color: #4E50A4; }
+		.exist8  { background-color: #4648A6; border-color: #3F419C; }
+		.exist9  { background-color: #383A9A; border-color: #333590; }
 		.exist10,
-		.exist11 { background-color: #3eb860; border-color: #2da44e; }
+		.exist11 { background-color: #2C2E90; border-color: #282A84; }
 		.exist12,
-		.exist13 { background-color: #2da44e; border-color: #299246; }
+		.exist13 { background-color: #222480; border-color: #1E2074; }
 		.exist14,
-		.exist15 { background-color: #1e7a37; border-color: #0e5020; }	/* 15件の投稿があるブロックの色 */
-		.over15 { background-color: #0e5020; border-color: #0b3e19; }	/* 16～20件 */
-		.over20 { background-color: #0b3d17; border-color: #082b11; }	/* 21件以上 */
-
-		/* ※ヒートマップの該当数を示すclass名について： */
-		/* 細かく指定したければ .exist16、.exist17、.exist18…と無限に続けられます。(上限値なし) */
-		/* ざっくりな指定方法には .over5、.over10、.over15、.over20 の4種類だけが使えます。(該当数21以上は全部「.over20」です。) */
+		.exist15 { background-color: #181A70; border-color: #141664; }
+		.over15  { background-color: #0E1060; border-color: #0A0C54; }
+		.over20  { background-color: #08094A; border-color: #060740; }
 
 	/* -------------- */
 	/* ▼その他の区画 */
 	/* -------------- */
 	.otherarea {
-		margin: 1em 0 0 0;						/* 外側の余白 */
-		padding: 1em 0 0 0;						/* 内側の余白 */
-		border-top: 1px dashed yellowgreen;		/* 上端の枠線 */
+		margin: 14px 0 0 0;
+		padding: 12px 0 0 0;
+		border-top: 1px solid var(--ve-border);
+		font-size: 0.85em;
+		color: var(--ve-text-sub);
+		text-align: center;
 	}
+	.otherarea a { color: var(--ve-purple); }
+	.otherarea a:hover { color: var(--ve-purple-hover); }
 
-	/* ＝＝＝＝＝＝＝＝＝ */
-	/* ※モバイル用の調整 */
-	/* ＝＝＝＝＝＝＝＝＝ */
+	/* ▼カレンダーの月移動リンク */
+	.calendarlinks {
+		text-align: center;
+		font-size: 0.85em;
+	}
+	.calendarlinks a { color: var(--ve-purple); }
+	.calendarlinks a:hover { color: var(--ve-purple-hover); }
+
+	/* ＝モバイル用の調整 */
 	@media all and (max-width: 900px) {
-		.subarea {
-			margin: 0.5em;
-			padding: 1em 0.5em;
-			border-radius: 1.2em;
+		.subarea { padding: 12px; }
+		.columnbox { display: block; }
+		.columnbox > div { display: block; width: auto; }
+		.columnbox > div:not(:first-child) {
+			border-left: none;
+			padding-left: 0;
 		}
-			.columnbox {
-				display: block;
-			}
-				.columnbox > div {
-					display: block;
-					width: auto;
-				}
-				.columnbox > div:not(:first-child) {
-					border-left: none;
-					padding-left: 0;
-					border-top: 1px dashed #beb;
-					padding-top: 1em;
-				}
-
-			.hashtaglist {
-				font-size: 0.9em;
-			}
-				.hashtaglist .taglink {
-					word-break: break-all;
-				}
-
-			.otherarea {
-				font-size: 0.9em;
-			}
+		.hashtaglist { font-size: 0.9em; }
+		.hashtaglist .taglink { word-break: break-all; }
+		.otherarea { font-size: 0.85em; }
 	}
-
 
 
 /* ============ */
 /* ■フッタ領域 */
 /* ============ */
 footer {
-	margin: 1em 0;			/* 外側の余白 */
-	padding: 0;				/* 内側の余白 */
-	text-align: center;		/* 中央寄せ */
+	margin: 0;
+	padding: 20px;
+	text-align: center;
+	background-color: var(--ve-purple);
+	color: rgba(255,255,255,0.8);
+	font-size: 0.85em;
 }
-
-	/* HOMEへ戻るリンク */
-	.backlink {
-		margin: 1.2em 0 1.8em 0;
-	}
-
-	/* Powered-by表記のデザイン */
+footer a {
+	color: rgba(255,255,255,0.9);
+	text-decoration: none;
+}
+footer a:hover {
+	color: white;
+	text-decoration: underline;
+}
+	.backlink { margin: 8px 0 12px 0; }
 	.poweredby {
-		text-align: right;
-		margin: 1em;
-		font-size: 0.85em;
+		text-align: center;
+		margin: 8px 0 0 0;
+		font-size: 0.8em;
+		opacity: 0.7;
 	}
 
 

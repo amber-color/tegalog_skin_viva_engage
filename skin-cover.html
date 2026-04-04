@@ -1,251 +1,341 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-	<meta charset="[[CHARCODE]]"> <!-- ←ここ(CHARCODE)に文字コードが入ります。 -->
-	<!-- ▼ここに、状況に応じたタイトル、主タイトル、副タイトルが並んで入ります。(※表示内容は、管理画面の「設定」内の「フリースペース」ページで自由に設定できます。) -->
+	<meta charset="[[CHARCODE]]">
 	<title>[[SITUATION:TITLE]] [[FREE:TITLE:MAIN]] [[FREE:TITLE:SUB]]</title>
-	<meta name="viewport" content="initial-scale=1">
-	<link type="text/css" rel="stylesheet" href="tegalog-journal.css?v480"> <!-- ←付属のCSSファイルを読み込んでいます。デザインをカスタマイズするには、このCSSファイルを編集して下さい。 -->
-	<!-- ▼ここに(状況に依存しない版の)RSSフィードを絶対URLで示すAuto-Discoveryのlink要素が入ります(RSSが出力されている場合のみ)。タイトルにはフリースペースの「主タイトル」が使われます。 -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link type="text/css" rel="stylesheet" href="tegalog-journal.css?v480ve">
 	[[RSS:AUTODISCOVERY:FULL]]
-	<!-- ▼ここに、状況に応じたOGP＋Twitter Cardの記述が入ります。※不要なら「設定」→「補助設定」で出力しない設定にして下さい。 -->
 	[[OGP]]
-	<!-- ▼ここにFavicon用の記述が入ります(指定がある場合のみ) -->
 	[[FAVICON]]
+	<style>
+		/* ページ全体のレイアウト */
+		.page-wrapper {
+			display: flex;
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 16px 16px 32px 16px;
+			box-sizing: border-box;
+			gap: 20px;
+			align-items: flex-start;
+		}
+		.main-column {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+		.side-column {
+			width: 280px;
+			flex-shrink: 0;
+		}
+		@media all and (max-width: 900px) {
+			.page-wrapper {
+				flex-direction: column;
+				padding: 10px;
+				gap: 12px;
+			}
+			.side-column {
+				width: 100%;
+			}
+		}
+		/* ヘッダ内のサイトタイトル */
+		.header-brand {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			text-decoration: none;
+			color: white;
+			font-size: 1rem;
+			font-weight: 700;
+			letter-spacing: -0.2px;
+			flex-shrink: 0;
+			margin-right: 16px;
+		}
+		.header-brand:hover { color: rgba(255,255,255,0.85); text-decoration: none; }
+		.header-brand-icon {
+			width: 28px;
+			height: 28px;
+			background: rgba(255,255,255,0.25);
+			border-radius: 6px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 16px;
+			flex-shrink: 0;
+		}
+		/* ヘッダ内のサイト副タイトル */
+		.header-subtitle {
+			font-size: 0.75em;
+			opacity: 0.75;
+			font-weight: 400;
+		}
+		/* 更新日時を目立たなくする */
+		.modified { margin: 0 0 12px 0; }
+		/* 投稿エリアのラベル */
+		.post-area-label {
+			font-size: 0.75em;
+			font-weight: 700;
+			color: #6264A7;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			margin: 0 0 6px 0;
+		}
+		/* ページナビをカード風に */
+		.pagenavi {
+			background: #fff;
+			border: 1px solid #E1DFDD;
+			border-radius: 8px;
+			padding: 10px;
+			margin: 12px 0 0 0;
+			box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+		}
+		/* サイドバーのサイトタイトル(モバイル非表示) */
+		.sidebar-site-header {
+			background: #fff;
+			border: 1px solid #E1DFDD;
+			border-radius: 12px;
+			padding: 16px;
+			margin-bottom: 14px;
+			box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+		}
+		.sidebar-site-header h1 {
+			margin: 0 0 4px 0;
+			font-size: 1.1rem;
+		}
+		.sidebar-site-header h1 a {
+			text-decoration: none;
+			color: #252423;
+		}
+		.sidebar-site-header h1 a:hover { color: #6264A7; }
+		.sidebar-site-title-sub {
+			font-size: 0.8em;
+			color: #605E5C;
+			display: block;
+			margin-top: 2px;
+		}
+		.sidebar-updated {
+			font-size: 0.75em;
+			color: #A19F9D;
+			margin-top: 6px;
+		}
+	</style>
 </head>
-<body class="[[SITUATION:CLASS]]"><!-- ←ここに現在の表示状況を示すサイン群が入ります。(状況に応じた装飾に使えます。) -->
+<body class="[[SITUATION:CLASS]]">
 
 	<!-- ============================================================================================================= -->
-	<!-- お手軽マイクロブログCGI「てがろぐ」ジャーナル(日誌)スキン for Ver 4.8.0以降 ： ご自由に改変してご使用下さい。 -->
+	<!-- てがろぐ Viva Engage スキン ： ご自由に改変してご使用下さい。                                                 -->
 	<!-- ============================================================================================================= -->
-	<!-- このファイルのほか、内側スキン(skin-onelog.html)とスタイルシート(tegalog-journal.css)を併せて使います。 -->
-	<!-- スキン内の挿入キーワードの書き方は、配布サイト https://www.nishishi.com/cgi/tegalog/ 内の https://www.nishishi.com/cgi/tegalog/custom/#howtocustomizeskin 等をご参照下さい。 -->
 
 	<!-- ――――――――――――― -->
 	<!-- ▼ページ最上部(ヘッダ)領域 -->
 	<!-- ――――――――――――― -->
 	<header>
+		<!-- サイトタイトル(ブランド) -->
+		<a href="[[HOME:URL]]" class="header-brand">
+			<span class="header-brand-icon">💬</span>
+			<span>
+				[[FREE:TITLE:MAIN]]
+				<span class="header-subtitle">[[FREE:TITLE:SUB]]</span>
+			</span>
+		</a>
+
+		<!-- 概要文 -->
 		<p class="description">
-			<!-- ▼ここに一行概要文が挿入されます。(※管理画面の「設定」内の「フリースペース」で設定できます。) -->
 			[[FREE:DESCRIPTION]]
-			<small class="rss">（<a href="[[RSS:URL:PURE]]">RSSフィード</a>）</small> <!-- ←ここ(RSS:URL)にRSSフィードへのURLが相対パスで入ります。 -->
+			<small class="rss">（<a href="[[RSS:URL:PURE]]">RSS</a>）</small>
 		</p>
+
+		<!-- コントロールリンク -->
 		<p class="control-links">
-			<a href="[[NEWPOST:URL]]">新規投稿</a> <!-- ←ここ(NEWPOST:URL)に新規投稿画面へのURLが入ります。 -->
-			<a href="[[ADMIN:URL]]">管理画面</a> <!-- ←ここ(ADMIN:URL)に管理画面へのURLが入ります。 -->
+			<a href="[[NEWPOST:URL]]">+ 新規投稿</a>
+			<a href="[[ADMIN:URL]]">管理画面</a>
 		</p>
 	</header>
 
-	<!-- ―――――――― -->
-	<!-- ▼大外枠(メイン) -->
-	<!-- ―――――――― -->
-	<div class="mainarea">
+	<!-- ――――――――――― -->
+	<!-- ▼ページ全体ラッパー -->
+	<!-- ――――――――――― -->
+	<div class="page-wrapper">
 
-		<h1 class="pagetitle">
-			<!-- ▼ここにHOMEへ戻るリンクが挿入されます。 -->
-			<a href="[[HOME:URL]]">
-				<!-- ▼ここに主タイトルが挿入されます。 -->
-				[[FREE:TITLE:MAIN]]
-				<!-- ▼ここに副タイトルが挿入されます。 -->
-				<small class="subtitle">[[FREE:TITLE:SUB]]</small>
-			</a>
-		</h1>
+		<!-- ========================= -->
+		<!-- ▼メインカラム -->
+		<!-- ========================= -->
+		<div class="main-column">
 
-		<p class="modified">
-			<!-- ▼ここに最終更新日時が入ります。表記は Y=年(西暦)、y=年(西暦下2桁)、R=和暦(元号+年数)、r=和暦(年数だけ)、M=月(2桁固定)、G=月(1～2桁)、J=月(和名)、E=月(英長)、e=月(英短)、D=日(2桁固定)、N=日(1～2桁)、W=曜日(英長)、w=曜日(英短)、B=曜日(和長)、b=曜日(和短)、h=時、m=分、s=秒、A=相対時間(前後付)、a=相対時間(前後無)で取捨選択順序自由。それ以外の文字はそのまま出力。詳しい記法や例は https://www.nishishi.com/cgi/tegalog/custom/#customizeinfo-dateformat をご覧下さい。 -->
-			<span class="date">[[INFO:LASTUPDATE:Y年G月N日(b) h:m:s〔A〕]]</span> 更新
-		</p>
+			<!-- サイトタイトル(モバイル用・小さめ) -->
+			<p class="modified">
+				<span class="date">[[INFO:LASTUPDATE:Y年G月N日(b) h:m:s〔A〕]]</span> 更新
+			</p>
 
-		<div class="noticebox">
-			<h2 class="noticehead">
-				<!-- ▼ここに状況に応じた見出しが挿入されます。(表示条件が限定されていない場面では何も挿入されません。) ※これを削除すると動作状況が分かりにくくなってしまいますのでご注意下さい。どこかに小さくでも表示しておくことをお勧め致します。 -->
-				<span class="situation">■[[SITUATION]]</span>
-				<!-- ▼ここに現在の表示条件での投稿総数(標準状態なら全投稿件数)が数値で入ります。 -->
-				<span class="targetposts">（ [[INFO:TARGETPOSTS]] <small>件</small> ）</span>
-			</h2>
-			<div class="noticebody">
-				<div class="freespacearea">
-					<p class="cornertitle">
-						<!-- ▼ここにフリースペース用のタイトルが挿入されます。 -->
-						■[[FREESPTITLE]]
-						<!-- ▼ここにフリースペース編集用リンクが挿入されます。 -->
-						<a href="[[FREESPACEEDIT:URL]]" class="freespaceedit">編集</a>
-					</p>
-					<div class="freespacebody">
-						<!-- ▼ここにフリースペース本文が挿入されます。(※区切り文字を使えば、別々の内容を表示する複数個のフリースペースを作ることもできます。詳しくは公式説明書 https://www.nishishi.com/cgi/tegalog/#specification-freespace をご参照下さい。) -->
-						[[FREESPACE]]
+			<!-- 表示状況・フリースペース・検索 -->
+			<div class="noticebox">
+				<h2 class="noticehead">
+					<span class="situation">[[SITUATION]]</span>
+					<span class="targetposts">[[INFO:TARGETPOSTS]] 件</span>
+				</h2>
+				<div class="noticebody">
+					<div class="freespacearea">
+						<p class="cornertitle">
+							[[FREESPTITLE]]
+							<a href="[[FREESPACEEDIT:URL]]" class="freespaceedit">編集</a>
+						</p>
+						<div class="freespacebody">
+							[[FREESPACE]]
+						</div>
+					</div>
+					<div class="datepullbox">
+						<p class="cornertitle">日付検索</p>
+						[[DATEBOX:PULL]]
+					</div>
+					<div class="searcharea">
+						<p class="cornertitle">全文検索</p>
+						[[SEARCHBOX]]
 					</div>
 				</div>
-				<div class="datepullbox">
-					<p class="cornertitle">■日付検索：</p>
-					<!-- ▼日付別ログページへのプルダウンメニューが挿入されます。(昇順/降順の選択機能付き) -->
-					[[DATEBOX:PULL]]
-				</div>
-				<div class="searcharea">
-					<p class="cornertitle">■全文検索：</p>
-					<!-- ▼ここに検索窓が挿入されます。(表示対象が限定されている場合は、限定を維持するかどうかのオプションも同時に表示されます。) -->
-					[[SEARCHBOX]]
-				</div>
-			</div>
-		</div>
-
-		<!-- ‥‥‥‥‥‥‥‥‥‥‥‥ -->
-		<!-- ▼入力フォームの表示領域 -->
-		<!-- ‥‥‥‥‥‥‥‥‥‥‥‥ -->
-		<div class="postarea">
-			<!-- ▼ここに投稿フォーム(QUICKPOST)が挿入されます。不要なら削除して下さい。(※CGIの設定で、非ログイン時にだけ見えなくすることもできます。標準設定ではログインの有無に関わらず常に表示されます。) -->
-			[[QUICKPOST]]
-		</div>
-
-		<!-- ‥‥‥‥‥‥‥‥ -->
-		<!-- ▼投稿の表示領域 -->
-		<!-- ‥‥‥‥‥‥‥‥ -->
-		<div class="tegalogArea">
-			<!-- ▼ここに投稿内容が挿入されます。(投稿1つ1つのフォーマットは「内側スキン」ファイル側に記載します。) ※これを消してしまうとCGIが動作しません。 -->
-			[[TEGALOG]]
-		</div>
-
-		<!-- ‥‥‥‥‥‥‥‥‥‥‥‥‥ -->
-		<!-- ▼ページナビゲーション領域 -->
-		<!-- ‥‥‥‥‥‥‥‥‥‥‥‥‥ -->
-		<div class="pagenavi">
-			<p class="pagelinks">
-				<!-- ▼ここに前後のページへ移動するリンクが挿入されます。(※前後のページがある場合のみ／※1投稿の単独表示時には前後の投稿へ移動するリンクが挿入されますが、設定で挿入しないようにもできます。) -->
-				[[NAVI:PREVNEXT]]
-			</p>
-			<p class="pagenums">
-				<!-- ▼ここにページ番号の一覧リンクが挿入されます。(※2ページ以上ある状況でのみ) -->
-				[[NAVI:PAGELIST]]
-			</p>
-			<p class="pagehome">
-				<!-- ▼ここに初期状態ページへ戻るリンクが挿入されます。(※日付限定、ユーザ限定、ハッシュタグ限定など、「初期状態以外の状態」で表示されている場合のみ) -->
-				[[NAVI:TOPPAGE]]
-			</p>
-		</div><!-- /.pagenavi -->
-
-	</div><!-- /.mainarea -->
-
-	<!-- ――――――― -->
-	<!-- ▼大外枠(サブ) -->
-	<!-- ――――――― -->
-	<div class="subarea">
-
-		<!-- ========== -->
-		<!-- 段組の構成 -->
-		<!-- ========== -->
-		<div class="columnbox">
-
-			<div class="datelistarea">
-				<p class="cornertitle">■日付一覧：</p>
-				<!-- ▼ここに日付別ログページへのテキストリンク一覧が挿入されます。 -->
-				[[DATEBOX:LIST]]
 			</div>
 
-			<div class="hashtaglistarea">
-				<p class="cornertitle">■ハッシュタグ：</p>
-				<!-- ▼ここにハッシュタグリストが挿入されます。 -->
-				[[HASHTAGLIST]]
+			<!-- ‥‥‥‥‥‥‥‥‥‥‥‥ -->
+			<!-- ▼入力フォームの表示領域 -->
+			<!-- ‥‥‥‥‥‥‥‥‥‥‥‥ -->
+			<div class="postarea">
+				[[QUICKPOST]]
 			</div>
 
- 			<div class="categoryarea">
-				<p class="cornertitle">■カテゴリ：</p>
-				<div class="categoryTree">
-					<!-- ▼ここにカテゴリリストがツリー形式で挿入されます。 -->
-					[[CATEGORY:TREE]]
-				</div>
+			<!-- ‥‥‥‥‥‥‥‥ -->
+			<!-- ▼投稿の表示領域 -->
+			<!-- ‥‥‥‥‥‥‥‥ -->
+			<div class="tegalogArea">
+				[[TEGALOG]]
 			</div>
 
-		</div><!-- /.columnbox -->
-		<div class="columnbox">
-
- 			<div class="calendararea">
-				<p class="cornertitle">■カレンダー：</p>
-				<!-- ▼ここにカレンダーが挿入されます。 -->
-				[[CALENDAR]]
-
-				<div class="calendarlinks">
-					<!-- ▼ここに前後の月へ移動するリンクが挿入されます。 -->
-					<a href="[[MOVEMONTH:-1:URL]]">&laquo; 前の月</a> / <a href="[[MOVEMONTH:1:URL]]">次の月 &raquo;</a>
-				</div>
+			<!-- ‥‥‥‥‥‥‥‥‥‥‥‥‥ -->
+			<!-- ▼ページナビゲーション領域 -->
+			<!-- ‥‥‥‥‥‥‥‥‥‥‥‥‥ -->
+			<div class="pagenavi">
+				<p class="pagelinks">[[NAVI:PREVNEXT]]</p>
+				<p class="pagenums">[[NAVI:PAGELIST]]</p>
+				<p class="pagehome">[[NAVI:TOPPAGE]]</p>
 			</div>
 
- 			<div class="latestpostarea">
-				<p class="cornertitle">■最近の投稿：</p>
-				<!-- ▼ここに新着投稿の抜粋リストが挿入されます。 -->
-				[[LATESTLIST]]
-			</div>
+		</div><!-- /.main-column -->
 
-			<div class="imagelistarea">
-				<p class="cornertitle">■新着画像リスト：</p>
-				<p class="imagelistbox">
-					<!-- ▼ここに投稿された画像の一覧が指定数だけ挿入されます。(CSSで調整しないと原寸表示されるので注意) -->
-					[[IMAGELIST]]
-				</p>
-				<p class="imagesinfo">
-					<span class="totalimgfiles">全[[IMAGELIST:TOTALFILES]]個</span><!-- ←投稿された画像の総数が挿入されます。 -->
-					<span class="totalimgsizes">（総容量 [[IMAGELIST:TOTALSIZES]]）</span><!-- ←投稿された画像の総データサイズが単位付きで挿入されます。 -->
+		<!-- ========================= -->
+		<!-- ▼サイドバー -->
+		<!-- ========================= -->
+		<aside class="side-column">
+
+			<!-- サイトタイトル -->
+			<div class="sidebar-site-header">
+				<h1><a href="[[HOME:URL]]">[[FREE:TITLE:MAIN]]</a></h1>
+				<span class="sidebar-site-title-sub">[[FREE:TITLE:SUB]]</span>
+				<p class="sidebar-updated">
+					最終更新：<span class="date">[[INFO:LASTUPDATE:Y/M/D h:m]]</span>
 				</p>
 			</div>
 
- 			<div class="complexsearcharea">
-				<p class="cornertitle">■複合全文検索：</p>
-				<!-- ▼ここに複合検索フォームが挿入されます。 -->
-				[[SEARCHBOX:COMPLEX:UDHCO]]	<!-- 掲載要素と順序(取捨選択順序自由)： U=投稿者、D=投稿年月、H=ハッシュタグ、C=カテゴリ、O=出力順序 -->
-			</div>
+			<div class="subarea">
 
-		</div><!-- /.columnbox -->
+				<div class="columnbox">
+					<div class="datelistarea">
+						<p class="cornertitle">日付一覧</p>
+						[[DATEBOX:LIST]]
+					</div>
+				</div>
 
-		<!-- ▼カレンダー・ヒートマップ区画 (※不要なら、HTMLソース内から削除しておけば生成されません) -->
-		<div class="chmCover">
-			[[HEATMAP]]
-		</div>
+				<div class="columnbox">
+					<div class="hashtaglistarea">
+						<p class="cornertitle">ハッシュタグ</p>
+						[[HASHTAGLIST]]
+					</div>
+				</div>
 
-		<!-- ============== -->
-		<!-- その他用の下段 -->
-		<!-- ============== -->
-		<p class="otherarea">
-			<!-- ▼ここに投稿1つをランダムに表示するURLが入ります。 -->
-			<a href="[[RANDOM:URL]]">ランダムに1件を見る</a>
-			/
-			<!-- ▼ここにギャラリーページへのURLが相対パスで入ります。 -->
-			<a href="[[GALLERY:URL]]">ギャラリーモードで表示</a>
-			/
-			<!-- ▼ここに画像一覧ページへのURLが相対パスで入ります。 -->
-			<a href="[[PICTS:URL]]">画像一覧モードで表示</a>
-			/
-			<!-- ▼ここにサイトマップページへのURLが相対パスで入ります。 -->
-			<a href="[[SITEMAP:URL]]">サイトマップモードで表示</a>
-			/
-			<!-- ▼ここに現在の表示順を逆順にするURLが入り、逆順にする順序名称が表示されます。 -->
-			<a href="[[REVERSE:URL]]">[[REVERSE:NAME]]で表示する</a>
-		</p>
+				<div class="columnbox">
+					<div class="categoryarea">
+						<p class="cornertitle">カテゴリ</p>
+						<div class="categoryTree">
+							[[CATEGORY:TREE]]
+						</div>
+					</div>
+				</div>
 
-	</div><!-- /.subarea -->
+				<div class="columnbox">
+					<div class="calendararea">
+						<p class="cornertitle">カレンダー</p>
+						[[CALENDAR]]
+						<div class="calendarlinks">
+							<a href="[[MOVEMONTH:-1:URL]]">&laquo; 前の月</a>
+							/
+							<a href="[[MOVEMONTH:1:URL]]">次の月 &raquo;</a>
+						</div>
+					</div>
+				</div>
 
-	<!-- ■JournalSkin■ -->
+				<div class="columnbox">
+					<div class="latestpostarea">
+						<p class="cornertitle">最近の投稿</p>
+						[[LATESTLIST]]
+					</div>
+				</div>
+
+				<div class="columnbox">
+					<div class="imagelistarea">
+						<p class="cornertitle">新着画像</p>
+						<p class="imagelistbox">
+							[[IMAGELIST]]
+						</p>
+						<p class="imagesinfo">
+							<span class="totalimgfiles">全[[IMAGELIST:TOTALFILES]]個</span>
+							<span class="totalimgsizes">（[[IMAGELIST:TOTALSIZES]]）</span>
+						</p>
+					</div>
+				</div>
+
+				<div class="columnbox">
+					<div class="complexsearcharea">
+						<p class="cornertitle">複合検索</p>
+						[[SEARCHBOX:COMPLEX:UDHCO]]
+					</div>
+				</div>
+
+				<!-- ▼カレンダー・ヒートマップ -->
+				<div class="chmCover">
+					[[HEATMAP]]
+				</div>
+
+				<p class="otherarea">
+					<a href="[[RANDOM:URL]]">ランダムに1件</a>
+					/
+					<a href="[[GALLERY:URL]]">ギャラリー</a>
+					/
+					<a href="[[PICTS:URL]]">画像一覧</a>
+					/
+					<a href="[[SITEMAP:URL]]">サイトマップ</a>
+					/
+					<a href="[[REVERSE:URL]]">[[REVERSE:NAME]]で表示</a>
+				</p>
+
+			</div><!-- /.subarea -->
+		</aside><!-- /.side-column -->
+
+	</div><!-- /.page-wrapper -->
+
+	<!-- ■VivaSkin■ -->
 
 	<!-- ――――――――――――― -->
 	<!-- ▼ページ最下部(フッタ)領域 -->
 	<!-- ――――――――――――― -->
 	<footer>
 		<p>
-			<a href="[[HOME:URL]]">[[FREE:TITLE:MAIN]]TOP</a><!-- ここ(HOME:URL)にCGIトップページへのURLが入り、指定のタイトルでリンクになります。(タイトルは、管理画面の「フリースペース」で設定できます。) -->
+			<a href="[[HOME:URL]]">[[FREE:TITLE:MAIN]] TOP</a>
 			/
-			<a href="[[NEWPOST:URL]]">新規投稿</a><!-- ここ(NEWPOST:URL)に新規投稿画面へのURLが入ります。 -->
+			<a href="[[NEWPOST:URL]]">新規投稿</a>
 			/
-			<a href="[[ADMIN:URL]]">管理画面</a><!-- ここ(ADMIN:URL)に管理画面へのURLが入ります。 -->
+			<a href="[[ADMIN:URL]]">管理画面</a>
 		</p>
-		<p class="backlink">[[FREE:HOMELINK]]</p><!-- ここにウェブサイトのHOMEへ戻るリンクが挿入されます。(戻り先は、管理画面の「フリースペース」で設定できます。) -->
-
-		<!-- ▼ここにPoweredby表記が挿入されます。この記述は必須です。削除したり見えにくくしたりせずにお使い下さい。(移動や装飾はご自由にどうぞ) -->
+		<p class="backlink">[[FREE:HOMELINK]]</p>
 		<p class="poweredby">[[VERSION]].</p>
 	</footer>
 
-	<!-- ――――――――――――― -->
 	<!-- ▼遅延読み込みスクリプト群 -->
-	<!-- ――――――――――――― -->
-	<!-- ▼ここに（Lightboxが必要な状況でのみ）jQuery＋Lightboxスクリプトが読み込まれます。※JavaScriptとCSSがCDN経由で読み込まれます。※jQueryだけが不要なら「:JQ」を削除して下さい。 -->
-	<!-- ※Lightbox自体が不要ならこの行自体を削除して下さい。画像を表示しないならLightboxは確実に不要です。※表示される投稿文中に、Lightbox用の属性が1つも登場しない場面では何も挿入されません。) -->
 	[[JS:LIGHTBOX:JQ]]
 
 </body>
